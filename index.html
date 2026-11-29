@@ -4290,7 +4290,16 @@ document.addEventListener('DOMContentLoaded', function(){
   } catch(e){}
 
   /* Load products on page ready */
+  /* 記事・お知らせ帯の /#nt-bundle などのリンク：中身が後から入って位置がずれるため、読み込み後に改めてその欄へ移る（2026-11-30） */
+  function scrollToHashTarget(){
+    var h = (location.hash || '').slice(1);
+    if(!h || !/^[\w-]+$/.test(h)) return;
+    var el = document.getElementById(h);
+    if(el) el.scrollIntoView({ block: 'start' });
+  }
+  window.addEventListener('hashchange', scrollToHashTarget);
   loadProducts().then(function(){
+    setTimeout(scrollToHashTarget, 400);
     var qs = new URLSearchParams(location.search);
     var pid = parseInt(qs.get('product'));
     if(_pendingSampleLP){

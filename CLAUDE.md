@@ -340,9 +340,9 @@ Step 2: python3 generate-articles.py
 
 ### 記事内の商品導線ルール（必ず守ること）
 - **product-card-inline** のショップボタン: `href="/?product={商品ID}"`（`/` ではなく商品直リンク）
-- **小分けボタン**: `小分けで試す ¥{価格}` と価格を表示、ASINはproducts.jsonの`amazonAsin`を使用
+- **お試しボタン**: `<a href="/?product={商品ID}" class="pci-btn-sample">お試し1.5mL ¥{samplePrice}</a>`。価格は products.json の `samplePrice`。お試しを売っているのは data/samples.json に載っている香りだけ（載っていない商品はショップボタンだけにする）
+- **記事にAmazonへのリンクは入れない**（2026-11-30 四宮さん「全ての記事で自社で購入してもらえるリンクに」）。本文で「小分け」へ誘う文のリンク先は `/#nt-bundle`、文言は「お試しサイズ」。フッター・フローティングボタンも `/#nt-bundle`
 - **記事末尾CTA**: AI香り診断への誘導を必ず入れる
-- **ASIN注意**: products.jsonのamazonAsinフィールドを正とし、推測でASINを書かない
 
 ### キャッシュバスティング（重要）
 - `articles.js` はキャッシュ対策で `?v=YYYYMMDD` パラメータ付きで読み込んでいる

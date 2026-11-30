@@ -27,7 +27,7 @@ try { GIFT = require('../../data/gift-set.json'); } catch (e) { console.error('[
 
 const clean = (s) => String(s == null ? '' : s).replace(/[\t\r\n]+/g, ' ').trim();
 const COLS = ['id', 'title', 'description', 'link', 'image_link', 'availability', 'price', 'brand', 'condition',
-  'identifier_exists', 'google_product_category', 'product_type', 'shipping', 'custom_label_0'];
+  'identifier_exists', 'google_product_category', 'product_type', 'shipping', 'custom_label_0', 'ads_redirect'];
 
 function bundleText() {
   const t = (SAMPLES.bundle || []);
@@ -86,6 +86,8 @@ function rows() {
       custom_label_0: 'giftset'
     });
   }
+  // 2026-11-30 広告（ショッピング広告）から来た人だけを分けて数える。無料掲載は link（utm_campaign=merchant）、広告は ads_redirect（utm_medium=cpc・utm_campaign=shopping_ads）
+  out.forEach((r) => { r.ads_redirect = r.link.replace('utm_medium=shopping&utm_campaign=merchant', 'utm_medium=cpc&utm_campaign=shopping_ads'); });
   return out;
 }
 

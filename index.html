@@ -2008,7 +2008,7 @@ async function loadProducts(){
     populateJournalPicks();
     /* 小分け1.5mLのサイト販売の設定（2026-11-15）。読めなければ従来どおりAmazonへのボタンを出す */
     try {
-      const sr = await fetch('data/samples.json?v=20261128a');
+      const sr = await fetch('data/samples.json?v=20261130a');
       if(sr.ok) SAMPLE_CFG = applySampleSale(await sr.json());
       renderBundleTop();
       populatePopular(); /* お試しの写真に描き直す（設定を読む前に一度描いているため） */
@@ -2703,11 +2703,23 @@ function renderSaleTop(sl){
     if(el('nt-sale')){
       el('nt-sale-date').textContent = sl.label + ' 期間限定';
       el('nt-sale-name').textContent = sl.name;
-      el('nt-sale-steps').innerHTML = '<span style="display:inline-block">お試しは1本から' + pct(t[0].rate) + 'OFF。</span><span style="display:inline-block">' + last.min + '本で' + pct(last.rate) + 'OFF' + (cm ? '＋香水ケース付き' : '') + '</span>';
+      el('nt-sale-steps').innerHTML = '<span style="display:inline-block">お試しは1本から' + pct(t[0].rate) + 'OFF。</span><span style="display:inline-block">' + last.min + '本以上で' + pct(last.rate) + 'OFF' + (cm ? '＋香水ケース付き' : '') + '</span>';
       el('nt-sale').hidden = false;
+      /* バナー画像（2026-11-30）：mobile と desktop の両方が設定された時だけ、文字の帯を画像に替える。画像が読めなければ文字の帯に戻す */
+      var bn = sl.banner;
+      if(bn && bn.mobile && bn.desktop && !el('nt-sale-pic')){
+        var esc = function(x){ return String(x).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); };
+        var box = document.createElement('picture'); box.id = 'nt-sale-pic';
+        box.style.cssText = 'display:block;max-width:1200px;margin:0 auto';
+        box.innerHTML = '<source media="(min-width:768px)" srcset="' + esc(bn.desktop) + '"><img src="' + esc(bn.mobile) + '" alt="' + esc(bn.alt || sl.name) + '" style="display:block;width:100%;height:auto" decoding="async">';
+        var inner = el('nt-sale').querySelector('.nt-sale-in');
+        box.querySelector('img').onerror = function(){ if(box.parentNode) box.parentNode.removeChild(box); if(inner) inner.style.display = ''; };
+        if(inner) inner.style.display = 'none';
+        el('nt-sale').insertBefore(box, el('nt-sale').firstChild);
+      }
     }
     var ann = el('nt-ann');
-    if(ann){ var b = ann.querySelector('b'), em = ann.querySelector('em'); if(b) b.textContent = sl.name + '：お試し1本から' + pct(t[0].rate) + 'OFF'; if(em) em.textContent = sl.label + '・' + last.min + '本で' + pct(last.rate) + 'OFF＋ケース'; }
+    if(ann){ var b = ann.querySelector('b'), em = ann.querySelector('em'); if(b) b.textContent = sl.name + '：お試し1.5mLが最大' + pct(last.rate) + 'OFF'; if(em) em.textContent = sl.label + (cm ? '・' + cm + '本以上でケース付き' : ''); }
     renderBundleTop();
     if(el('nt-bundle-gift') && cm) el('nt-bundle-gift').innerHTML = 'お試し' + cm + '本以上で、香水ケース（通常＋300円）を1個プレゼント<br><span>' + sl.label + 'のセール中だけ。12色から選べます</span>';
   } catch(e){}

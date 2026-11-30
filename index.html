@@ -2008,7 +2008,7 @@ async function loadProducts(){
     populateJournalPicks();
     /* 小分け1.5mLのサイト販売の設定（2026-11-15）。読めなければ従来どおりAmazonへのボタンを出す */
     try {
-      const sr = await fetch('data/samples.json?v=20261130a');
+      const sr = await fetch('data/samples.json?v=20261130b');
       if(sr.ok) SAMPLE_CFG = applySampleSale(await sr.json());
       renderBundleTop();
       populatePopular(); /* お試しの写真に描き直す（設定を読む前に一度描いているため） */
@@ -2712,9 +2712,8 @@ function renderSaleTop(sl){
         var box = document.createElement('picture'); box.id = 'nt-sale-pic';
         box.style.cssText = 'display:block;max-width:1200px;margin:0 auto';
         box.innerHTML = '<source media="(min-width:768px)" srcset="' + esc(bn.desktop) + '"><img src="' + esc(bn.mobile) + '" alt="' + esc(bn.alt || sl.name) + '" style="display:block;width:100%;height:auto" decoding="async">';
-        var inner = el('nt-sale').querySelector('.nt-sale-in');
-        box.querySelector('img').onerror = function(){ if(box.parentNode) box.parentNode.removeChild(box); if(inner) inner.style.display = ''; };
-        if(inner) inner.style.display = 'none';
+        /* 画像の下に文字の帯（対象・期間・押す先）も残す（2026-11-30 Y0）。画像が読めなければ画像だけ外す */
+        box.querySelector('img').onerror = function(){ if(box.parentNode) box.parentNode.removeChild(box); };
         el('nt-sale').insertBefore(box, el('nt-sale').firstChild);
       }
     }

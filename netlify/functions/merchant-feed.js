@@ -9,6 +9,8 @@
 // 表記ルール（2026-11-09）：「正規品」と書かない。並行輸入品・当社が独自に詰め替え・ブランドとは無関係、を説明文に書く。
 const SITE = 'https://collegrance.com';
 const EXCLUDE_BRANDS = [/margiela/i];
+// 広告（有料）にだけ出さないブランド（2026-11-30）。エルメスはAmazonで2回停止された（著作権の申し立て）。無料掲載には残し、広告では custom_label_1=ads_exclude を除外する
+const ADS_EXCLUDE_BRANDS = [/herm/i];
 // 検索で使われるカタカナのブランド名（無いブランドは英字表記だけ）
 const BRAND_JA = {
   'HERMÈS': 'エルメス', 'DIPTYQUE': 'ディプティック', 'Jo Malone London': 'ジョーマローン', 'BYREDO': 'バイレード',
@@ -27,7 +29,7 @@ try { GIFT = require('../../data/gift-set.json'); } catch (e) { console.error('[
 
 const clean = (s) => String(s == null ? '' : s).replace(/[\t\r\n]+/g, ' ').trim();
 const COLS = ['id', 'title', 'description', 'link', 'image_link', 'availability', 'price', 'brand', 'condition',
-  'identifier_exists', 'google_product_category', 'product_type', 'shipping', 'custom_label_0', 'ads_redirect'];
+  'identifier_exists', 'google_product_category', 'product_type', 'shipping', 'custom_label_0', 'custom_label_1', 'ads_redirect'];
 
 function bundleText() {
   const t = (SAMPLES.bundle || []);
@@ -63,6 +65,7 @@ function rows() {
       identifier_exists: 'no',
       google_product_category: CATEGORY_PERFUME,
       product_type: '香水 > お試し香水 1.5mL',
+      _brand: p.brand,
       shipping: 'JP:::0 JPY',
       custom_label_0: 'sample'
     });
@@ -87,6 +90,7 @@ function rows() {
     });
   }
   // 2026-11-30 広告（ショッピング広告）から来た人だけを分けて数える。無料掲載は link（utm_campaign=merchant）、広告は ads_redirect（utm_medium=cpc・utm_campaign=shopping_ads）
+  out.forEach((r) => { r.custom_label_1 = ADS_EXCLUDE_BRANDS.some((re) => re.test(r._brand || '')) ? 'ads_exclude' : 'ads_ok'; });
   out.forEach((r) => { r.ads_redirect = r.link.replace('utm_medium=shopping&utm_campaign=merchant', 'utm_medium=cpc&utm_campaign=shopping_ads'); });
   return out;
 }

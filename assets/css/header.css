@@ -3,7 +3,7 @@
    ============================================= */
 
 /* HEADER */
-.site-header{position:sticky;top:0;background:rgba(255,255,255,.96);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid rgba(0,0,0,.06);z-index:100;height:var(--header-h,64px);display:flex;align-items:center;transition:box-shadow .3s cubic-bezier(.4,0,.2,1)}
+.site-header{position:sticky;top:0;background:#fff;border-bottom:1px solid rgba(0,0,0,.06);z-index:100;height:var(--header-h,64px);display:flex;align-items:center;transition:box-shadow .3s cubic-bezier(.4,0,.2,1)}
 .header-inner{max-width:1200px;margin:0 auto;padding:0 24px;width:100%;display:flex;align-items:center;justify-content:space-between}
 .header-logo img{height:36px}
 .header-nav{display:flex;align-items:center;gap:0;list-style:none}

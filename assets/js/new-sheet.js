@@ -93,7 +93,7 @@
     var cols = [p].concat(others);
     var head = cols.map(function(x, i){
       return '<div class="ntc-col' + (i ? '' : ' me') + '">' +
-        (sampleImg(x) ? '<img src="' + sampleImg(x) + '" alt="" width="42" height="56" loading="lazy">' : '') +
+        (sampleImg(x) ? '<img decoding="async" src="' + sampleImg(x) + '" alt="" width="42" height="56" loading="lazy">' : '') +
         '<div class="ntc-br">' + x.brand + '</div><div class="ntc-nm">' + (x.nameJa || x.name) + '</div>' +
         (i ? '<div class="ntc-rel">' + relText(p, x, i === 2 ? relAxis(p, cols[1]).i : -1) + '</div>' : '<div class="ntc-rel me">いま見ている香り</div>') +
         '<div class="ntc-one">' + PROFILE[x.id][4] + '</div></div>';
@@ -124,7 +124,7 @@
     if(!added[p.id]) return '';
     var nx = picks(p, 1)[0];
     return '<div class="ntd" id="ntd"><div class="ntd-ok">カートに入れました</div>' + (progress() ? '<div class="ntd-pg">' + progress() + '</div>' : '') +
-      (nx ? '<button type="button" class="ntd-next" onclick="ntSheet.see(' + nx.id + ')">' + (sampleImg(nx) ? '<img src="' + sampleImg(nx) + '" alt="" width="30" height="40">' : '') +
+      (nx ? '<button type="button" class="ntd-next" onclick="ntSheet.see(' + nx.id + ')">' + (sampleImg(nx) ? '<img decoding="async" src="' + sampleImg(nx) + '" alt="" width="30" height="40">' : '') +
         '<span><small>次に見るなら・' + relText(p, nx) + '</small><b>' + (nx.nameJa || nx.name) + '</b><em>' + PROFILE[nx.id][4] + '</em></span><i>&rarr;</i></button>' : '') + '</div>';
   }
   function bar(p){

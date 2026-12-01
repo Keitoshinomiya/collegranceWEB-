@@ -1026,7 +1026,7 @@
 .pc .pc-peek em{font-size:11px}
 .pc .tag{font-size:11px;letter-spacing:.12em}
 </style>
-<link rel="stylesheet" href="/assets/css/new-top.css?v=20261201j">
+<link rel="stylesheet" href="/assets/css/new-top.css?v=20261201k">
   <link rel="stylesheet" href="/assets/css/diagnosis.css?v=20261122a">
 </head>
 <body>
@@ -1207,10 +1207,22 @@
   <section class="shop-hero nt-hero">
     <!-- ヒーローのカルーセル（2026-12-01 四宮さん指示）：①ブラックフライデー（data-until で 12/7 0時以降は自動で外れる）②ギフトセット ③ケース12色。
          元に戻すときは git の 2026-12-01「ヒーローを3枚のバナーに」のコミットを戻す -->
-    <div class="hero-slides hs-mode">
+    <div class="hs-wrap">
+    <div class="hero-slides hs-mode" id="hs-track" aria-roledescription="carousel" aria-label="おすすめ">
       <a class="hero-slide hs-img active" href="/#nt-bundle" data-until="2026-12-07T00:00:00+09:00" onclick="typeof gtag!=='undefined'&&gtag('event','hero_slide_click',{event_category:'hero',event_label:'blackfriday2026'});"><i style="background-image:url('https://images.collegrance.com/assets/images/sale/blackfriday2026_m.webp')"></i><span class="hs-frame"><img src="https://images.collegrance.com/assets/images/sale/blackfriday2026_m.webp" alt="ブラックフライデー お試し1.5mL 最大30%OFF 12/1〜12/6" width="1200" height="800" decoding="async" fetchpriority="high"></span></a>
       <a class="hero-slide hs-img" href="/gift-set.html" onclick="typeof gtag!=='undefined'&&gtag('event','hero_slide_click',{event_category:'hero',event_label:'gift'});"><i style="background-image:url('https://images.collegrance.com/assets/images/hero/gift_3x2.webp')"></i><span class="hs-frame"><img src="https://images.collegrance.com/assets/images/hero/gift_3x2.webp" alt="選べる3本ギフトセット（お試し1.5mL×3本・巾着・カード入り）" width="1200" height="800" decoding="async" loading="lazy"><span class="hs-cap">選べる3本ギフトセット ¥2,980<em>→</em></span></span></a>
       <a class="hero-slide hs-img" href="/#nt-cases" onclick="typeof gtag!=='undefined'&&gtag('event','hero_slide_click',{event_category:'hero',event_label:'cases'});"><i style="background-image:url('https://images.collegrance.com/assets/images/hero/cases12_3x2.webp')"></i><span class="hs-frame"><img src="https://images.collegrance.com/assets/images/hero/cases12_3x2.webp" alt="香水ケース 全12色を身につけた写真" width="1200" height="800" decoding="async" loading="lazy"><span class="hs-cap">香水ケース 全12色<em>→</em></span></span></a>
+    </div>
+    <button type="button" class="hs-arrow hs-prev" id="hs-prev" aria-label="前のスライド">‹</button><button type="button" class="hs-arrow hs-next" id="hs-next" aria-label="次のスライド">›</button>
+    <div class="hs-ctrl"><div class="hs-dots" id="hs-dots" role="tablist" aria-label="スライドを選ぶ"></div><button type="button" class="hs-pause" id="hs-pause" aria-label="自動の切り替えを止める" aria-pressed="false"><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><rect class="hs-i-pause" x="3" y="2" width="3.2" height="12" rx="1"/><rect class="hs-i-pause" x="9.8" y="2" width="3.2" height="12" rx="1"/><path class="hs-i-play" d="M4 2.2v11.6c0 .6.7 1 1.2.6l8.6-5.8a.7.7 0 0 0 0-1.2L5.2 1.6C4.7 1.2 4 1.6 4 2.2z"/></svg></button></div>
+    <nav class="hs-nav" aria-label="おもな案内">
+      <a href="/#nt-bundle" onclick="typeof gtag!=='undefined'&&gtag('event','hero_nav_click',{event_category:'hero',event_label:'sample'});">お試し香水</a>
+      <a href="/gift-set.html" onclick="typeof gtag!=='undefined'&&gtag('event','hero_nav_click',{event_category:'hero',event_label:'gift'});">ギフトセット</a>
+      <a href="/#nt-cases" onclick="typeof gtag!=='undefined'&&gtag('event','hero_nav_click',{event_category:'hero',event_label:'cases'});">香水ケース</a>
+      <button type="button" onclick="openDiagnosis();typeof gtag!=='undefined'&&gtag('event','hero_nav_click',{event_category:'hero',event_label:'diagnosis'});">AI香り診断</button>
+      <a href="/journal.html" onclick="typeof gtag!=='undefined'&&gtag('event','hero_nav_click',{event_category:'hero',event_label:'journal'});">読みもの</a>
+      <a href="/contact.html" onclick="typeof gtag!=='undefined'&&gtag('event','hero_nav_click',{event_category:'hero',event_label:'contact'});">お問い合わせ</a>
+    </nav>
     </div>
     <div class="shop-hero-content">
       <div class="nt-kicker fade-up">Your Fragrance Collection</div>
@@ -1224,7 +1236,6 @@
       <button class="hero-rank-btn" onclick="document.getElementById('popular-scroll').scrollIntoView({behavior:'smooth',block:'start'});typeof gtag!=='undefined'&&gtag('event','hero_rank_click',{'event_category':'hero'});">人気の香りから選ぶ</button>
       </div>
     </div>
-    <div class="hero-dots" id="hero-dots"></div>
   </section>
 
   <!-- 期間限定セールの帯（2026-11-24）。samples.json の sale の期間だけ applySampleSale が表示する。画像（スマホ1080×720・PC2400×600）が届いたら picture を足す -->
@@ -4982,39 +4993,42 @@ function showDiagFallback(){
   showDiagResult(data);
 }
 
-/* ===== HERO SLIDESHOW ===== */
+/* ===== HERO SLIDESHOW（2026-12-01：指で左右に送れる・ドット＋一時停止・PCはドラッグと矢印） ===== */
 (function(){
   /* data-until を過ぎたスライドは外す（ブラックフライデーは 12/7 0時で自動終了） */
   Array.prototype.forEach.call(document.querySelectorAll('.hero-slide[data-until]'), function(el){
     if(Date.now() >= Date.parse(el.getAttribute('data-until'))){ el.parentNode.removeChild(el); }
   });
-  var first = document.querySelector('.hero-slide');
-  if(first && !document.querySelector('.hero-slide.active')) first.classList.add('active');
-  var slides = document.querySelectorAll('.hero-slide');
-  if(slides.length < 2) return;
-  var dotsWrap = document.getElementById('hero-dots');
-  var current = 0;
-  var interval = 5000;
-
-  /* Create dots */
-  slides.forEach(function(_, i){
-    var dot = document.createElement('button');
-    dot.className = 'hero-dot' + (i === 0 ? ' active' : '');
-    dot.onclick = function(){ goTo(i); };
-    dotsWrap.appendChild(dot);
+  var track = document.getElementById('hs-track'); if(!track) return;
+  var slides = track.querySelectorAll('.hero-slide');
+  var dotsWrap = document.getElementById('hs-dots'), pauseBtn = document.getElementById('hs-pause');
+  var ctrl = document.querySelector('.hs-ctrl'), prev = document.getElementById('hs-prev'), next = document.getElementById('hs-next');
+  if(slides.length < 2){ if(ctrl) ctrl.style.display = 'none'; if(prev) prev.style.display = 'none'; if(next) next.style.display = 'none'; return; }
+  var cur = 0, timer = null, userPaused = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches), holdUntil = 0;
+  slides.forEach(function(sl, i){
+    var d = document.createElement('button'); d.type = 'button'; d.className = 'hs-dot'; d.setAttribute('role','tab');
+    d.setAttribute('aria-label', (i + 1) + '枚目へ'); d.onclick = function(){ hold(); go(i); }; dotsWrap.appendChild(d);
   });
-
-  function goTo(idx){
-    slides[current].classList.remove('active');
-    dotsWrap.children[current].classList.remove('active');
-    current = idx;
-    slides[current].classList.add('active');
-    dotsWrap.children[current].classList.add('active');
-  }
-
-  setInterval(function(){
-    goTo((current + 1) % slides.length);
-  }, interval);
+  function mark(i){ cur = i; Array.prototype.forEach.call(dotsWrap.children, function(d, k){ d.classList.toggle('active', k === i); d.setAttribute('aria-selected', k === i ? 'true' : 'false'); }); slides.forEach(function(sl, k){ sl.classList.toggle('active', k === i); }); }
+  function go(i){ i = (i + slides.length) % slides.length; track.scrollTo({ left: i * track.clientWidth, behavior: 'smooth' }); mark(i); }
+  function hold(){ holdUntil = Date.now() + 8000; }
+  var st; track.addEventListener('scroll', function(){ clearTimeout(st); st = setTimeout(function(){ var i = Math.round(track.scrollLeft / Math.max(1, track.clientWidth)); if(i !== cur) mark(i); }, 80); }, { passive: true });
+  ['touchstart','wheel'].forEach(function(t){ track.addEventListener(t, hold, { passive: true }); });
+  function tick(){ if(userPaused || Date.now() < holdUntil || document.hidden) return; go(cur + 1); }
+  function setPaused(p){ userPaused = p; pauseBtn.classList.toggle('paused', p); pauseBtn.setAttribute('aria-pressed', p ? 'true' : 'false'); pauseBtn.setAttribute('aria-label', p ? '自動の切り替えを再開する' : '自動の切り替えを止める'); }
+  pauseBtn.onclick = function(){ setPaused(!userPaused); };
+  if(prev) prev.onclick = function(){ hold(); go(cur - 1); };
+  if(next) next.onclick = function(){ hold(); go(cur + 1); };
+  /* PC：マウスでつかんで左右に動かす（動かしたときはリンクを開かない） */
+  var drag = null, moved = false;
+  track.addEventListener('pointerdown', function(e){ if(e.pointerType !== 'mouse') return; drag = { x: e.clientX, left: track.scrollLeft }; moved = false; track.classList.add('dragging'); });
+  window.addEventListener('pointermove', function(e){ if(!drag) return; var dx = e.clientX - drag.x; if(Math.abs(dx) > 5) moved = true; track.scrollLeft = drag.left - dx; });
+  window.addEventListener('pointerup', function(){ if(!drag) return; track.classList.remove('dragging'); var i = Math.round(track.scrollLeft / Math.max(1, track.clientWidth)); drag = null; hold(); go(i); });
+  track.addEventListener('click', function(e){ if(moved){ e.preventDefault(); e.stopPropagation(); moved = false; } }, true);
+  track.addEventListener('dragstart', function(e){ e.preventDefault(); });
+  window.addEventListener('resize', function(){ track.scrollLeft = cur * track.clientWidth; });
+  setPaused(userPaused); mark(0);
+  timer = setInterval(tick, 5000);
 })();
 
 /* ===== 下部カートバーの高さを追従ボタンへ共有（body.has-cart-bar ＋ --cart-bar-h） ===== */

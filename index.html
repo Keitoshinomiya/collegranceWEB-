@@ -1026,7 +1026,7 @@
 .pc .pc-peek em{font-size:11px}
 .pc .tag{font-size:11px;letter-spacing:.12em}
 </style>
-<link rel="stylesheet" href="/assets/css/new-top.css?v=20261124p">
+<link rel="stylesheet" href="/assets/css/new-top.css?v=20261201i">
   <link rel="stylesheet" href="/assets/css/diagnosis.css?v=20261122a">
 </head>
 <body>
@@ -1205,13 +1205,13 @@
 
   <!-- HERO -->
   <section class="shop-hero nt-hero">
-    <div class="hero-slides" role="img" aria-label="レモン、バニラ、石けん、バラと一緒に写した、色ちがいの小さな瓶の写真">
-      <div class="hero-slide active"><i style="background-image:url('/assets/newtop/p_d.jpg')"></i><b style="background-image:url('/assets/newtop/p_d.jpg')"></b></div>
-      <div class="hero-slide"><i style="background-image:url('/assets/newtop/p_a.jpg')"></i><b style="background-image:url('/assets/newtop/p_a.jpg')"></b></div>
-      <div class="hero-slide"><i style="background-image:url('/assets/newtop/p_c.jpg')"></i><b style="background-image:url('/assets/newtop/p_c.jpg')"></b></div>
-      <div class="hero-slide"><i style="background-image:url('/assets/newtop/p_b.jpg')"></i><b style="background-image:url('/assets/newtop/p_b.jpg')"></b></div>
+    <!-- ヒーローのカルーセル（2026-12-01 四宮さん指示）：①ブラックフライデー（data-until で 12/7 0時以降は自動で外れる）②ギフトセット ③ケース12色。
+         元に戻すときは git の 2026-12-01「ヒーローを3枚のバナーに」のコミットを戻す -->
+    <div class="hero-slides hs-mode">
+      <a class="hero-slide hs-img active" href="/#nt-bundle" data-until="2026-12-07T00:00:00+09:00" onclick="typeof gtag!=='undefined'&&gtag('event','hero_slide_click',{event_category:'hero',event_label:'blackfriday2026'});"><i style="background-image:url('https://images.collegrance.com/assets/images/sale/blackfriday2026_m.webp')"></i><span class="hs-frame"><img src="https://images.collegrance.com/assets/images/sale/blackfriday2026_m.webp" alt="ブラックフライデー お試し1.5mL 最大30%OFF 12/1〜12/6" width="1200" height="800" decoding="async" fetchpriority="high"></span></a>
+      <a class="hero-slide hs-img" href="/gift-set.html" onclick="typeof gtag!=='undefined'&&gtag('event','hero_slide_click',{event_category:'hero',event_label:'gift'});"><i style="background-image:url('https://images.collegrance.com/assets/images/hero/gift_3x2.webp')"></i><span class="hs-frame"><img src="https://images.collegrance.com/assets/images/hero/gift_3x2.webp" alt="選べる3本ギフトセット（お試し1.5mL×3本・巾着・カード入り）" width="1200" height="800" decoding="async" loading="lazy"><span class="hs-cap">選べる3本ギフトセット ¥2,980<em>→</em></span></span></a>
+      <a class="hero-slide hs-img" href="/#nt-cases" onclick="typeof gtag!=='undefined'&&gtag('event','hero_slide_click',{event_category:'hero',event_label:'cases'});"><i style="background-image:url('https://images.collegrance.com/assets/images/hero/cases12_3x2.webp')"></i><span class="hs-frame"><img src="https://images.collegrance.com/assets/images/hero/cases12_3x2.webp" alt="香水ケース 全12色を身につけた写真" width="1200" height="800" decoding="async" loading="lazy"><span class="hs-cap">香水ケース 全12色<em>→</em></span></span></a>
     </div>
-    <div class="nt-puff-hint" id="nt-puff-hint" aria-hidden="true">写真にふれると、ひと吹き</div>
     <div class="shop-hero-content">
       <div class="nt-kicker fade-up">Your Fragrance Collection</div>
       <h1 class="fade-up">香りはえらべる。<br>もっと自由に。</h1>
@@ -1306,7 +1306,7 @@
       <div class="nt-plan-detail" id="nt-plan-detail" hidden aria-live="polite"></div>
       <div class="nt-steps-t">まとめるほど、割引が大きくなります</div>
       <div class="nt-steps nt-rv" id="nt-steps"><div><small>2本</small><b>5%</b></div><div><small>3本</small><b>15%</b></div><div><small>4本</small><b>20%</b></div><div><small>5本</small><b>25%</b></div><div><small>6本〜</small><b>25%</b></div></div>
-      <div class="nt-cases-head"><span>香水ケース 全12色</span></div>
+      <div class="nt-cases-head" id="nt-cases"><span>香水ケース 全12色</span></div>
       <div class="nt-cases-wrap">
       <div class="nt-cases nt-rv" role="list" aria-label="香水ケースを身につけた写真（12色）">
         <figure role="listitem"><img decoding="async" src="/assets/newtop/cases/c01.jpg?v=20261201" alt="香水ケース ブラック" loading="lazy" width="560" height="560"><figcaption>ブラック</figcaption></figure>
@@ -4984,6 +4984,12 @@ function showDiagFallback(){
 
 /* ===== HERO SLIDESHOW ===== */
 (function(){
+  /* data-until を過ぎたスライドは外す（ブラックフライデーは 12/7 0時で自動終了） */
+  Array.prototype.forEach.call(document.querySelectorAll('.hero-slide[data-until]'), function(el){
+    if(Date.now() >= Date.parse(el.getAttribute('data-until'))){ el.parentNode.removeChild(el); }
+  });
+  var first = document.querySelector('.hero-slide');
+  if(first && !document.querySelector('.hero-slide.active')) first.classList.add('active');
   var slides = document.querySelectorAll('.hero-slide');
   if(slides.length < 2) return;
   var dotsWrap = document.getElementById('hero-dots');

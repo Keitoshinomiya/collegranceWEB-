@@ -218,6 +218,9 @@
     /* LINE button */
     .floating-cta-line{background:#06C755;color:#fff}
     .floating-cta-line .floating-cta-icon svg{fill:#fff}
+    /* LINEのボタンはマウスを乗せても動かさない（2026-12-01 四宮さん「LINEのホバーエフェクトは消しちゃっていい」） */
+    .floating-cta-line,.floating-cta-line:hover{transition:none;transform:none;box-shadow:0 4px 20px rgba(0,0,0,.15)}
+    .line-btn:hover{opacity:1}
     @media(max-width:768px){
       .floating-ctas{bottom:72px;right:16px;gap:8px}
       .floating-cta-icon{width:44px;height:44px}

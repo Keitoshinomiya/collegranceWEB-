@@ -347,3 +347,9 @@ button.nt-plan{font:inherit;cursor:pointer;-webkit-tap-highlight-color:transpare
 .nt-hero .hs-cap{position:static;transform:none;box-shadow:none;background:none;padding:2px 0;font-size:14px}
 .nt-hero .hs-cap{position:relative;z-index:1;background:rgba(255,255,255,.92);padding:6px 14px;border-radius:2px}
 .nt-hero .hs-cap{left:auto;bottom:auto;transform:none}
+/* 文字ボタンを写真（ぼかし背景を含む）の外に出す（2026-12-01 四宮さん） */
+.nt-hero .hero-slides.hs-mode .hero-slide{padding:0;gap:0;justify-content:flex-start;background:var(--nt-paper)}
+.nt-hero .hs-stage{position:relative;display:flex;align-items:center;justify-content:center;width:100%;padding:18px 0;overflow:hidden}
+.nt-hero .hs-stage>i{position:absolute;inset:-12%;background:center/cover;filter:blur(26px) saturate(1.1);transform:scale(1.15)}
+.nt-hero .hs-cap{margin:12px auto 0;background:#fff;border:1px solid #1a1a1a;padding:8px 16px}
+@media(min-width:900px){.nt-hero .hs-stage{padding:32px 0}}

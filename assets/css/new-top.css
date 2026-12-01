@@ -303,3 +303,4 @@ button.nt-plan{font:inherit;cursor:pointer;-webkit-tap-highlight-color:transpare
 .nt-hero .hs-cap{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);display:inline-flex;align-items:center;gap:8px;white-space:nowrap;background:rgba(255,255,255,.94);color:#1a1a1a;font-size:13px;font-weight:700;letter-spacing:.04em;padding:7px 14px;border-radius:2px;box-shadow:0 4px 14px rgba(0,0,0,.12)}
 .nt-hero .hs-cap em{font-style:normal;font-weight:400}
 @media(min-width:900px){.nt-hero .hs-frame{width:min(88%,560px)}}
+#nt-cases,#nt-bundle{scroll-margin-top:76px}

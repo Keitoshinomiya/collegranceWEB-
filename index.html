@@ -1026,7 +1026,7 @@
 .pc .pc-peek em{font-size:11px}
 .pc .tag{font-size:11px;letter-spacing:.12em}
 </style>
-<link rel="stylesheet" href="/assets/css/new-top.css?v=20261201i">
+<link rel="stylesheet" href="/assets/css/new-top.css?v=20261201j">
   <link rel="stylesheet" href="/assets/css/diagnosis.css?v=20261122a">
 </head>
 <body>
@@ -2007,7 +2007,7 @@ async function loadProducts(){
     populateJournalPicks();
     /* 小分け1.5mLのサイト販売の設定（2026-11-15）。読めなければ従来どおりAmazonへのボタンを出す */
     try {
-      const sr = await fetch('data/samples.json?v=20261130b');
+      const sr = await fetch('data/samples.json?v=20261201a');
       if(sr.ok) SAMPLE_CFG = applySampleSale(await sr.json());
       renderBundleTop();
       populatePopular(); /* お試しの写真に描き直す（設定を読む前に一度描いているため） */

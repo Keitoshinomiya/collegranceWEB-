@@ -1029,7 +1029,7 @@
 .pc .pc-peek em{font-size:11px}
 .pc .tag{font-size:11px;letter-spacing:.12em}
 </style>
-<link rel="stylesheet" href="/assets/css/new-top.css?v=20261201k">
+<link rel="stylesheet" href="/assets/css/new-top.css?v=20261201q">
   <link rel="stylesheet" href="/assets/css/diagnosis.css?v=20261122a">
 </head>
 <body>
@@ -1212,9 +1212,9 @@
          元に戻すときは git の 2026-12-01「ヒーローを3枚のバナーに」のコミットを戻す -->
     <div class="hs-wrap">
     <div class="hero-slides hs-mode" id="hs-track" aria-roledescription="carousel" aria-label="おすすめ">
-      <a class="hero-slide hs-img active" href="/#nt-bundle" data-until="2026-12-07T00:00:00+09:00" onclick="typeof gtag!=='undefined'&&gtag('event','hero_slide_click',{event_category:'hero',event_label:'blackfriday2026'});"><i style="background-image:url('https://images.collegrance.com/assets/images/sale/blackfriday2026_m.webp')"></i><span class="hs-frame"><img src="https://images.collegrance.com/assets/images/sale/blackfriday2026_m.webp" alt="ブラックフライデー お試し1.5mL 最大30%OFF 12/1〜12/6" width="1200" height="800" decoding="async" fetchpriority="high"></span></a>
-      <a class="hero-slide hs-img" href="/gift-set.html" onclick="typeof gtag!=='undefined'&&gtag('event','hero_slide_click',{event_category:'hero',event_label:'gift'});"><i style="background-image:url('https://images.collegrance.com/assets/images/hero/gift_3x2.webp')"></i><span class="hs-frame"><img src="https://images.collegrance.com/assets/images/hero/gift_3x2.webp" alt="選べる3本ギフトセット（お試し1.5mL×3本・巾着・カード入り）" width="1200" height="800" decoding="async" loading="lazy"><span class="hs-cap">選べる3本ギフトセット ¥2,980<em>→</em></span></span></a>
-      <a class="hero-slide hs-img" href="/#nt-cases" onclick="typeof gtag!=='undefined'&&gtag('event','hero_slide_click',{event_category:'hero',event_label:'cases'});"><i style="background-image:url('https://images.collegrance.com/assets/images/hero/cases12_3x2.webp')"></i><span class="hs-frame"><img src="https://images.collegrance.com/assets/images/hero/cases12_3x2.webp" alt="香水ケース 全12色を身につけた写真" width="1200" height="800" decoding="async" loading="lazy"><span class="hs-cap">香水ケース 全12色<em>→</em></span></span></a>
+      <a class="hero-slide hs-img active" href="/#nt-bundle" data-until="2026-12-07T00:00:00+09:00" onclick="typeof gtag!=='undefined'&&gtag('event','hero_slide_click',{event_category:'hero',event_label:'blackfriday2026'});"><i style="background-image:url('https://images.collegrance.com/assets/images/sale/blackfriday2026_m.webp')"></i><span class="hs-frame"><img src="https://images.collegrance.com/assets/images/sale/blackfriday2026_m.webp" alt="ブラックフライデー お試し1.5mL 最大30%OFF 12/1〜12/6" width="1200" height="800" decoding="async" fetchpriority="high"></span><span class="hs-cap">ブラックフライデー 12/6（日）まで<em>→</em></span></a>
+      <a class="hero-slide hs-img" href="/gift-set.html" onclick="typeof gtag!=='undefined'&&gtag('event','hero_slide_click',{event_category:'hero',event_label:'gift'});"><i style="background-image:url('https://images.collegrance.com/assets/images/hero/gift_3x2.webp')"></i><span class="hs-frame"><img src="https://images.collegrance.com/assets/images/hero/gift_3x2.webp" alt="選べる3本ギフトセット（お試し1.5mL×3本・巾着・カード入り）" width="1200" height="800" decoding="async" loading="lazy"></span><span class="hs-cap">選べる3本ギフトセット ¥2,980<em>→</em></span></a>
+      <a class="hero-slide hs-img" href="/#nt-cases" onclick="typeof gtag!=='undefined'&&gtag('event','hero_slide_click',{event_category:'hero',event_label:'cases'});"><i style="background-image:url('https://images.collegrance.com/assets/images/hero/cases12_3x2.webp')"></i><span class="hs-frame"><img src="https://images.collegrance.com/assets/images/hero/cases12_3x2.webp" alt="香水ケース 全12色を身につけた写真" width="1200" height="800" decoding="async" loading="lazy"></span><span class="hs-cap">香水ケース 全12色<em>→</em></span></a>
     </div>
     <button type="button" class="hs-arrow hs-prev" id="hs-prev" aria-label="前のスライド">‹</button><button type="button" class="hs-arrow hs-next" id="hs-next" aria-label="次のスライド">›</button>
     <div class="hs-ctrl"><div class="hs-dots" id="hs-dots" role="tablist" aria-label="スライドを選ぶ"></div><button type="button" class="hs-pause" id="hs-pause" aria-label="自動の切り替えを止める" aria-pressed="false"><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><rect class="hs-i-pause" x="3" y="2" width="3.2" height="12" rx="1"/><rect class="hs-i-pause" x="9.8" y="2" width="3.2" height="12" rx="1"/><path class="hs-i-play" d="M4 2.2v11.6c0 .6.7 1 1.2.6l8.6-5.8a.7.7 0 0 0 0-1.2L5.2 1.6C4.7 1.2 4 1.6 4 2.2z"/></svg></button></div>
@@ -5057,17 +5057,15 @@ window.syncCartBarOffset = function(){
   var heroBtn = document.querySelector('.hero-ai-btn');
   if(!floatingCtas || !heroBtn) return;
 
+  /* 最初の画面（カルーセル・下の案内・AI診断ボタン）が見えている間は浮いているボタンを出さない（案内の文字に重なるため・2026-12-01） */
+  var seen = new Set();
   var observer = new IntersectionObserver(function(entries){
-    entries.forEach(function(entry){
-      if(entry.isIntersecting){
-        floatingCtas.classList.remove('show');
-      } else {
-        floatingCtas.classList.add('show');
-      }
-    });
+    entries.forEach(function(entry){ if(entry.isIntersecting) seen.add(entry.target); else seen.delete(entry.target); });
+    floatingCtas.classList.toggle('show', seen.size === 0);
   }, { threshold: 0 });
 
   observer.observe(heroBtn);
+  var heroNav = document.querySelector('.nt-hero .hs-nav'); if(heroNav) observer.observe(heroNav);
 })();
 
 /* ===== FLOATING GIFT BUTTON（ヒーロー通過後に表示／カート・メニュー・モーダル中は非表示／×で当日中は非表示） ===== */

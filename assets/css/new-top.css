@@ -331,3 +331,19 @@ button.nt-plan{font:inherit;cursor:pointer;-webkit-tap-highlight-color:transpare
   .nt-hero .hs-arrow{display:grid;place-items:center;position:absolute;top:220px;transform:translateY(-50%);z-index:3;width:40px;height:40px;border-radius:50%;border:0;background:rgba(255,255,255,.9);color:#1a1a1a;font-size:26px;line-height:1;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.14)}
   .nt-hero .hs-prev{left:14px}.nt-hero .hs-next{right:14px}
 }
+/* 見切れ対策（2026-12-01）：スライドの高さを画面の高さではなく写真の比率（3:2）で決める。どの幅・どのブラウザ（LINE内・Safari）でも写真全体が入る */
+.nt-hero .hs-wrap .hero-slides.hs-mode{height:auto;min-height:0}
+.nt-hero .hero-slides.hs-mode .hero-slide{height:auto;padding:18px 0}
+.nt-hero .hs-frame{width:min(calc(100% - 32px),560px);aspect-ratio:3/2;height:auto}
+.nt-hero .hs-frame>img{object-fit:contain;background:#f7f4ed}
+@media(min-width:900px){
+  .nt-hero .hs-wrap .hero-slides.hs-mode{height:auto}
+  .nt-hero .hero-slides.hs-mode .hero-slide{padding:32px 0}
+  .nt-hero .hs-frame{width:min(calc(100% - 120px),560px)}
+  .nt-hero .hs-arrow{top:calc(32px + min(calc(50vw - 120px),560px) / 3)}
+}
+/* 文字の帯は写真に重ねず、写真の下に出す（写真のどこも隠さない） */
+.nt-hero .hero-slides.hs-mode .hero-slide{flex-direction:column;gap:10px}
+.nt-hero .hs-cap{position:static;transform:none;box-shadow:none;background:none;padding:2px 0;font-size:14px}
+.nt-hero .hs-cap{position:relative;z-index:1;background:rgba(255,255,255,.92);padding:6px 14px;border-radius:2px}
+.nt-hero .hs-cap{left:auto;bottom:auto;transform:none}

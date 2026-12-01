@@ -1029,7 +1029,7 @@
 .pc .pc-peek em{font-size:11px}
 .pc .tag{font-size:11px;letter-spacing:.12em}
 </style>
-<link rel="stylesheet" href="/assets/css/new-top.css?v=20261201r">
+<link rel="stylesheet" href="/assets/css/new-top.css?v=20261201s">
   <link rel="stylesheet" href="/assets/css/diagnosis.css?v=20261122a">
 </head>
 <body>
@@ -1219,7 +1219,7 @@
     <button type="button" class="hs-arrow hs-prev" id="hs-prev" aria-label="前のスライド">‹</button><button type="button" class="hs-arrow hs-next" id="hs-next" aria-label="次のスライド">›</button>
     <div class="hs-ctrl"><div class="hs-dots" id="hs-dots" role="tablist" aria-label="スライドを選ぶ"></div><button type="button" class="hs-pause" id="hs-pause" aria-label="自動の切り替えを止める" aria-pressed="false"><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><rect class="hs-i-pause" x="3" y="2" width="3.2" height="12" rx="1"/><rect class="hs-i-pause" x="9.8" y="2" width="3.2" height="12" rx="1"/><path class="hs-i-play" d="M4 2.2v11.6c0 .6.7 1 1.2.6l8.6-5.8a.7.7 0 0 0 0-1.2L5.2 1.6C4.7 1.2 4 1.6 4 2.2z"/></svg></button></div>
     <nav class="hs-nav" aria-label="おもな案内">
-      <a href="/#nt-bundle" onclick="typeof gtag!=='undefined'&&gtag('event','hero_nav_click',{event_category:'hero',event_label:'sample'});">お試し香水</a>
+      <a href="/#shop-start" onclick="typeof gtag!=='undefined'&&gtag('event','hero_nav_click',{event_category:'hero',event_label:'sample'});">お試し香水</a>
       <a href="/gift-set.html" onclick="typeof gtag!=='undefined'&&gtag('event','hero_nav_click',{event_category:'hero',event_label:'gift'});">ギフトセット</a>
       <a href="/#nt-cases" onclick="typeof gtag!=='undefined'&&gtag('event','hero_nav_click',{event_category:'hero',event_label:'cases'});">香水ケース</a>
       <button type="button" onclick="openDiagnosis();typeof gtag!=='undefined'&&gtag('event','hero_nav_click',{event_category:'hero',event_label:'diagnosis'});">AI香り診断</button>
@@ -1419,6 +1419,8 @@
   </div>
 
   <!-- PRODUCT GRID -->
+  <!-- 案内の「お試し香水」の着地点（2026-12-01）。セール中だけ一言を出す（data-until で 12/7 0時に自動で消える） -->
+  <div id="shop-start" class="shop-start"><p class="shop-sale-note" data-until="2026-12-07T00:00:00+09:00"><b>ブラックフライデー 12/6（日）まで</b>お試しは1本から5%OFF、5本以上で30%OFF＋香水ケース付き</p></div>
   <main class="catalog-body">
     <div class="product-grid" id="grid"></div>
   </main>
@@ -5000,7 +5002,7 @@ function showDiagFallback(){
 /* ===== HERO SLIDESHOW（2026-12-01：指で左右に送れる・ドット＋一時停止・PCはドラッグと矢印） ===== */
 (function(){
   /* data-until を過ぎたスライドは外す（ブラックフライデーは 12/7 0時で自動終了） */
-  Array.prototype.forEach.call(document.querySelectorAll('.hero-slide[data-until]'), function(el){
+  Array.prototype.forEach.call(document.querySelectorAll('.hero-slide[data-until], .shop-sale-note[data-until]'), function(el){
     if(Date.now() >= Date.parse(el.getAttribute('data-until'))){ el.parentNode.removeChild(el); }
   });
   var track = document.getElementById('hs-track'); if(!track) return;

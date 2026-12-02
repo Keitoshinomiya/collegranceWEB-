@@ -4329,6 +4329,9 @@ document.addEventListener('DOMContentLoaded', function(){
     setTimeout(scrollToHashTarget, 400);
     var qs = new URLSearchParams(location.search);
     var pid = parseInt(qs.get('product'));
+    /* 2026-12-02 アーカイブした香り（samples.json の archived・022等）はリンクから来ても開かない（一覧にも出ない） */
+    var _arch = (typeof PRODUCTS !== 'undefined' ? PRODUCTS : []).find(function(x){ return x.id === pid; });
+    if(_arch && sampleCfg(_arch) && sampleCfg(_arch).archived){ _pendingSampleLP = _pendingRecommendLP = false; _pendingProductScroll = null; }
     if(_pendingSampleLP){
       setTimeout(function(){ showSampleLP(pid); }, 300);
     } else if(_pendingRecommendLP){

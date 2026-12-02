@@ -139,6 +139,7 @@
    "no": "022",
    "short": "ネクタリン",
    "soldOut": true,
+   "archived": true,
    "amazon": true,
    "img": "assets/images/samples/022"
   },

@@ -44,6 +44,7 @@ function rows() {
     const c = SAMPLES.items[sid];
     const p = byId.get(String(sid));
     if (!p || !c || !c.img) return;
+    if (c.archived) return; // 2026-12-02 アーカイブした香り（022等）は商品データから外す
     if (EXCLUDE_BRANDS.some((re) => re.test(p.brand || ''))) return;
     const price = p.samplePrice;
     if (!price) return;

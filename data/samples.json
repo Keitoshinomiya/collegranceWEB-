@@ -138,7 +138,7 @@
   "20": {
    "no": "022",
    "short": "ネクタリン",
-   "soldOut": false,
+   "soldOut": true,
    "amazon": true,
    "img": "assets/images/samples/022"
   },

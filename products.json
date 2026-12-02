@@ -583,7 +583,7 @@
     "stripePriceId": "price_existing_20",
     "source": "purchase_history",
     "tester": false,
-    "inStock": true,
+    "inStock": false,
     "type": "sample_and_fullbottle",
     "amazonAsin": "B0FSKPTWMH",
     "samplePrice": 850,

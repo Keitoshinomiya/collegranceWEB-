@@ -289,7 +289,7 @@
     .popular-scroll::-webkit-scrollbar-thumb{background:var(--border);border-radius:4px}
     .popular-item{flex:0 0 200px;scroll-snap-align:start;border:1px solid var(--border);border-radius:4px;overflow:hidden;transition:all .3s var(--ease);cursor:pointer;position:relative}
     .popular-item:hover{box-shadow:var(--shadow-md);border-color:transparent}
-    .popular-item img{width:100%;aspect-ratio:4/5;object-fit:cover}
+    .popular-item img{width:100%;aspect-ratio:3/4;object-fit:contain}
     .popular-item-body{padding:12px 14px}
     .popular-item-rank{position:absolute;top:10px;left:10px;width:24px;height:24px;background:var(--accent);color:#fff;font-size:.52rem;font-weight:700;display:flex;align-items:center;justify-content:center;border-radius:50%;z-index:3}
     .popular-item-brand{font-size:.46rem;letter-spacing:.18em;text-transform:uppercase;color:var(--light);margin-bottom:2px}
@@ -1029,7 +1029,7 @@
 .pc .pc-peek em{font-size:11px}
 .pc .tag{font-size:11px;letter-spacing:.12em}
 </style>
-<link rel="stylesheet" href="/assets/css/new-top.css?v=20261201s">
+<link rel="stylesheet" href="/assets/css/new-top.css?v=20261204r">
   <link rel="stylesheet" href="/assets/css/diagnosis.css?v=20261122a">
 </head>
 <body>
@@ -1213,8 +1213,8 @@
     <div class="hs-wrap">
     <div class="hero-slides hs-mode" id="hs-track" aria-roledescription="carousel" aria-label="おすすめ">
       <a class="hero-slide hs-img active" href="/#nt-bundle" data-until="2026-12-07T00:00:00+09:00" onclick="typeof gtag!=='undefined'&&gtag('event','hero_slide_click',{event_category:'hero',event_label:'blackfriday2026'});"><span class="hs-stage"><i style="background-image:url('https://images.collegrance.com/assets/images/sale/blackfriday2026_m.webp')"></i><span class="hs-frame"><img src="https://images.collegrance.com/assets/images/sale/blackfriday2026_m.webp" alt="ブラックフライデー お試し1.5mL 最大30%OFF 12/1〜12/6" width="1200" height="800" decoding="async" fetchpriority="high"></span></span><span class="hs-cap">ブラックフライデー 12/6（日）まで<em>→</em></span></a>
-      <a class="hero-slide hs-img" href="/gift-set.html" onclick="typeof gtag!=='undefined'&&gtag('event','hero_slide_click',{event_category:'hero',event_label:'gift'});"><span class="hs-stage"><i style="background-image:url('https://images.collegrance.com/assets/images/hero/gift_contents_3x2.webp')"></i><span class="hs-frame"><img src="https://images.collegrance.com/assets/images/hero/gift_contents_3x2.webp" alt="選べる3本ギフトセットの中身（お試し1.5mL×3本・香水ケース・巾着・メッセージカード）" width="1200" height="800" decoding="async" loading="lazy"></span></span><span class="hs-cap">選べる3本ギフトセット ¥2,980<em>→</em></span></a>
-      <a class="hero-slide hs-img" href="/#nt-cases" onclick="typeof gtag!=='undefined'&&gtag('event','hero_slide_click',{event_category:'hero',event_label:'cases'});"><span class="hs-stage"><i style="background-image:url('https://images.collegrance.com/assets/images/hero/cases12_3x2.webp')"></i><span class="hs-frame"><img src="https://images.collegrance.com/assets/images/hero/cases12_3x2.webp" alt="香水ケース 全12色を身につけた写真" width="1200" height="800" decoding="async" loading="lazy"></span></span><span class="hs-cap">香水ケース 全12色<em>→</em></span></a>
+      <a class="hero-slide hs-img" href="/gift-set.html" onclick="typeof gtag!=='undefined'&&gtag('event','hero_slide_click',{event_category:'hero',event_label:'gift'});"><span class="hs-stage"><i style="background-image:url('https://images.collegrance.com/assets/images/hero/gift_full_3x2.webp')"></i><span class="hs-frame"><img src="https://images.collegrance.com/assets/images/hero/gift_full_3x2.webp" alt="選べる3本ギフトセットの中身（お試し1.5mL×3本・香水ケース・巾着・メッセージカード）" width="1200" height="800" decoding="async" loading="lazy"></span></span><span class="hs-cap">選べる3本ギフトセット ¥2,980<em>→</em></span></a>
+      <a class="hero-slide hs-img" href="/#nt-cases" onclick="typeof gtag!=='undefined'&&gtag('event','hero_slide_click',{event_category:'hero',event_label:'cases'});"><span class="hs-stage"><i style="background-image:url('https://images.collegrance.com/assets/images/hero/case_gray2_3x2.webp')"></i><span class="hs-frame"><img src="https://images.collegrance.com/assets/images/hero/case_gray2_3x2.webp" alt="香水ケース（グレー）" width="1200" height="800" decoding="async" loading="lazy"></span></span><span class="hs-cap">香水ケース 全12色<em>→</em></span></a>
     </div>
     <button type="button" class="hs-arrow hs-prev" id="hs-prev" aria-label="前のスライド">‹</button><button type="button" class="hs-arrow hs-next" id="hs-next" aria-label="次のスライド">›</button>
     <div class="hs-ctrl"><div class="hs-dots" id="hs-dots" role="tablist" aria-label="スライドを選ぶ"></div><button type="button" class="hs-pause" id="hs-pause" aria-label="自動の切り替えを止める" aria-pressed="false"><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><rect class="hs-i-pause" x="3" y="2" width="3.2" height="12" rx="1"/><rect class="hs-i-pause" x="9.8" y="2" width="3.2" height="12" rx="1"/><path class="hs-i-play" d="M4 2.2v11.6c0 .6.7 1 1.2.6l8.6-5.8a.7.7 0 0 0 0-1.2L5.2 1.6C4.7 1.2 4 1.6 4 2.2z"/></svg></button></div>
@@ -1985,7 +1985,7 @@ function imgPicture(src, alt, opts){
 /* ===== LOAD PRODUCTS ===== */
 async function loadProducts(){
   try {
-    const r = await fetch('products.json?v=20261128a');
+    const r = await fetch('products.json?v=20261204a');
     if(!r.ok) throw new Error('HTTP ' + r.status);
     PRODUCTS = await r.json();
     PRODUCTS.forEach(p => {

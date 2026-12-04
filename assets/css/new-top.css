@@ -358,3 +358,25 @@ button.nt-plan{font:inherit;cursor:pointer;-webkit-tap-highlight-color:transpare
 .shop-start{max-width:1200px;margin:0 auto;padding:0 16px}
 .shop-sale-note{margin:16px 0 4px;padding:10px 14px;background:#1a1a1a;color:#fff;font-size:13px;line-height:1.6;text-align:center;border-radius:2px}
 .shop-sale-note b{display:block;font-size:14px;letter-spacing:.04em}
+
+/* 見本 2026-12-02：ヒーローは角丸・影・ぼかし背景なしで写真をそのまま。ひと吹きの演出なし。コンセプトはグランスの写真 */
+.nt-hero .hs-stage{padding:0}
+.nt-hero .hs-stage>i{display:none}
+.nt-hero .hs-frame{width:100%;border-radius:0;box-shadow:none;background:none}
+.nt-hero .hs-frame>img{object-fit:cover;background:none}
+@media(min-width:900px){.nt-hero .hs-stage{padding:0}.nt-hero .hs-frame{width:min(100%,960px)}}
+.nt-puff,.nt-puff-hint{display:none!important}
+.nt-one .bg{background-image:url("../newtop/glance_m.webp");background-position:50% 20%}
+@media(min-width:900px){.nt-one .bg,.nt-one .ph{background-image:url("../newtop/glance_d.webp")}.nt-one .ph{background-position:70% 40%}}
+
+/* 見本：Driveの現品紹介カード画像（正方形）は枠も正方形にして、切らずに見せる */
+img[src*="/fullbottle/card/"]{aspect-ratio:1/1!important;object-fit:cover}
+/* 2026-12-02 四宮さん：カルーセルの下の文字（ブラックフライデー・選べる3本ギフトセット等）は囲いなし・コレグランスの色（ロゴの青緑）の文字に */
+.nt-hero .hs-cap{background:none!important;border:0!important;box-shadow:none!important;padding:4px 0!important;border-radius:0;color:var(--brand-teal,#1a9fae);font-size:15px}
+.nt-hero .hs-cap em{color:inherit}
+/* 2026-12-04 ⑦ フルボトル写真：焼き込みのロゴ・香水名に札が重ならないように */
+.pc .img-wrap:has(img[src*="/fullbottle/card/"]){aspect-ratio:1/1}
+.pc .img-wrap:has(img[src*="/fullbottle/card/"]) img{width:100%;height:100%;object-fit:contain}
+.pc .img-wrap:has(img[src*="/fullbottle/card/"]) .pc-peek{bottom:auto;top:13%;right:6px;font-size:10px!important;padding:3px 8px!important}
+.pc .img-wrap:has(img[src*="/fullbottle/card/"]) .tag{bottom:auto;top:13%;left:6px}
+.popular-item:has(img[src*="/fullbottle/card/"]) .popular-item-rank{top:13%}

@@ -57,7 +57,8 @@ function rows() {
       description: 'COLLEGRANCEのお試し香水1.5mL（1回1プッシュで約20〜25回分）。並行輸入品の香水「' + nm + '」' + conc.trim()
         + 'を、当社（合同会社ヤシノミ）が自社の製造所で独自に1.5mLへ詰め替えた商品です。元の香水のブランドとは関係ありません。'
         + '全品送料無料。お試しはまとめ買いで' + bundleText() + '＋300円で香水ケース付き（12色）も選べます。',
-      link: SITE + '/?from=recommend&product=' + sid + '&utm_source=google&utm_medium=shopping&utm_campaign=merchant',
+      // 2026-12-06 行き先をお試し専用の軽いページへ（scripts/build_sample_pages.py が sample/<ID>.html を作る）。前はトップ（約343KB）におすすめ画面を重ねていた
+      link: SITE + '/sample/' + sid + '.html?utm_source=google&utm_medium=shopping&utm_campaign=merchant',
       image_link: 'https://images.collegrance.com/' + c.img + '.jpg',
       availability: c.soldOut ? 'out_of_stock' : 'in_stock',
       price: price + ' JPY',

@@ -13,6 +13,12 @@
 /brand-story.html    /about.html    301!
 /brand-story    /about.html    301!
 
+# 2026-12-06 お試し系の重複記事を1本に統合（Googleが重複扱いで未登録だったため）
+/article-perfume-decant-sites-comparison.html    /article-perfume-trial-sample-sites-comparison-2026.html    301!
+/article-perfume-decant-sites-comparison    /article-perfume-trial-sample-sites-comparison-2026.html    301!
+/article-trial-perfume.html    /article-full-vs-trial.html    301!
+/article-trial-perfume    /article-full-vs-trial.html    301!
+
 # Google Merchant Center の商品データ（2026-11-17）。下の /* 404 より前に置く
 /feeds/google-merchant.tsv    /.netlify/functions/merchant-feed    200!
 

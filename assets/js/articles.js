@@ -173,8 +173,8 @@ const journalArticles = [
         id: 'perfume_trial_sample_sites_comparison_2026',
         date: '2026-04-07',
         category: 'KNOWLEDGE',
-        title: '【2026年最新版】香水のお試し・小分けサイトはどこがおすすめ？品質と価格で比較',
-        excerpt: '香水のお試し・小分け販売サイトを品質・価格・品揃え・安心感で比較。2026年最新のおすすめサイトと、安心して買うためのチェックポイントを解説。',
+        title: '【2026年版】香水の小分け販売・お試しサイトの選び方｜品質管理と安心して買える見分け方',
+        excerpt: '香水を少量でお試しできる小分け販売サイトの選び方を解説。化粧品製造販売業の許可・仕入れルート・衛生管理・容器など品質管理の見方と、安心して買えるサイトの見分け方、買い方ごとの特徴をまとめました。',
         image: 'assets/images/journal/perfume-trial-sample-sites-comparison-2026.png',
         link: 'article-perfume-trial-sample-sites-comparison-2026.html'
     },
@@ -525,15 +525,6 @@ const journalArticles = [
         link: 'article-byredo-perfume-ranking-popular.html',
 
         relatedProducts: ['byredo-blanche', 'byredo-gypsy-water']
-    },
-    {
-        id: 'perfume_decant_sites_comparison',
-        date: '2025-12-26',
-        category: 'KNOWLEDGE',
-        title: '【2026年版】香水の量り売り・小分け販売サイトおすすめ比較｜安心して買えるのはどこ？',
-        excerpt: '香水の量り売り・小分け販売サイトを徹底比較。品質・価格・品揃え・信頼性の4軸で主要サイトを分析し、安心して買えるおすすめを紹介します。',
-        image: 'assets/images/journal/perfume-decant-sites-comparison.png',
-        link: 'article-perfume-decant-sites-comparison.html'
     },
     {
         id: 'perfume_gift_guide_complete',
@@ -1031,8 +1022,8 @@ const journalArticles = [
         id: 'full_vs_trial',
         date: '2025-10-20',
         category: 'KNOWLEDGE',
-        title: '高級香水は「お試し香水」が賢い！フルボトル購入前に知っておきたいコスパの真実',
-        excerpt: '憧れのブランド香水、いきなり3万円出すのは勇気がいりますよね。1.5mlサイズなら10分の1以下の価格で、使い切れる量だけ賢く楽しめます。',
+        title: '香水は少量のお試しから｜フルボトルとのコスパ比較と失敗しない試し方',
+        excerpt: '高級香水をフルボトルで買う前に、1.5mlの少量お試しで確かめるメリットを解説。フルボトルとのコスパ比較に加え、ムエットと肌での香りの違い、時間による香りの変化、シーンとの相性の確かめ方までまとめました。',
         image: 'https://images.unsplash.com/photo-1594035910387-fea47794261f?auto=format&fit=crop&w=800&q=80',
         link: 'article-full-vs-trial.html'
     },
@@ -1053,15 +1044,6 @@ const journalArticles = [
         excerpt: '手首、お腹、足首など場所による香りの違いや、外出先でのスマートなつけ直しマナーを徹底解説します。',
         image: 'https://images.unsplash.com/photo-1754770343024-4ff245479610?auto=format&fit=crop&w=800&q=80',
         link: 'article-how-to-wear.html'
-    },
-    {
-        id: 'trial_perfume',
-        date: '2025-10-01',
-        category: 'KNOWLEDGE',
-        title: '【プロが解説】香水選びで失敗しないための「お試しサイズ」活用術',
-        excerpt: '「いい香りだと思って買ったのに、家でつけると何だか違う…」そんな経験はありませんか？高級香水こそ1.5mlの小分けで試すべき3つの理由。',
-        image: 'https://images.unsplash.com/photo-1654524437870-58365dea153b?auto=format&fit=crop&w=800&q=80',
-        link: 'article-trial-perfume.html'
     }
 ];
 

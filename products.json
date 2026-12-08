@@ -46,7 +46,7 @@
     "shipping": "standard",
     "stripePriceId": "price_existing_2",
     "source": "purchase_history",
-    "tester": true,
+    "tester": false,
     "inStock": true,
     "type": "sample_and_fullbottle",
     "amazonAsin": "B0FSKQGK6Z",

@@ -23,7 +23,7 @@
   "cases": [
     { "id": "BLK", "name": "ブラック",     "hex": "#1d1d1d", "swatch": "assets/images/gift/cases/sw_black", "photo": "assets/images/gift/cases/case_black", "soldOut": false },
     { "id": "ECR", "name": "エクリュ",     "hex": "#e9e2d0", "swatch": "assets/images/gift/cases/sw_ecru", "photo": "assets/images/gift/cases/case_ecru", "soldOut": false },
-    { "id": "BRN", "name": "ブラウン",     "hex": "#7a5538", "swatch": "assets/images/gift/cases/sw_brown", "photo": "assets/images/gift/cases/case_brown", "soldOut": false },
+    { "id": "BRN", "name": "ブラウン",     "hex": "#7a5538", "swatch": "assets/images/gift/cases/sw_brown", "photo": "assets/images/gift/cases/case_brown", "soldOut": true },
     { "id": "NVY", "name": "ネイビー",     "hex": "#23324f", "swatch": "assets/images/gift/cases/sw_navy", "photo": "assets/images/gift/cases/case_navy", "soldOut": false },
     { "id": "RED", "name": "レッド",       "hex": "#b3302f", "swatch": "assets/images/gift/cases/sw_red", "photo": "assets/images/gift/cases/case_red", "soldOut": false },
     { "id": "PNK", "name": "ピンク",       "hex": "#e7a9b8", "swatch": "assets/images/gift/cases/sw_pink", "photo": "assets/images/gift/cases/case_pink", "soldOut": false },

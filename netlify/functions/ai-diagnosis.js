@@ -66,6 +66,7 @@ try {
       conc: p.concentration || "", price: p.samplePrice,
       family: f.family, notes: f.notes, line: f.line,
       sweet: f.sweet, fresh: f.fresh, deep: f.deep, last: f.last,
+      pickNote: f.pickNote || "",
     });
   });
   SCENTS.sort((a, b) => Number(a.id) - Number(b.id));
@@ -75,8 +76,9 @@ try {
   console.error("Diagnosis data load error:", e.message);
 }
 
-const CATALOG = SCENTS.map((s) =>
-  `id=${s.id}｜${s.nameJa}（${s.brand}）｜系統: ${s.family}｜香りの中身（つけてすぐ→まん中→最後）: ${s.notes.join("→")}｜ひとこと: ${s.line}｜甘さ${s.sweet} 爽やかさ${s.fresh} 深み${s.deep} 持続${s.last}`
+/* 一覧は系統ごとに並べる（2026-12-13。id順だと id=1 が常に先頭になり、選ばれやすかった） */
+const CATALOG = SCENTS.slice().sort((a, b) => a.family.localeCompare(b.family, "ja") || Number(a.id) - Number(b.id)).map((s) =>
+  `id=${s.id}｜${s.nameJa}（${s.brand}）｜系統: ${s.family}｜香りの中身（つけてすぐ→まん中→最後）: ${s.notes.join("→")}｜ひとこと: ${s.line}｜甘さ${s.sweet} 爽やかさ${s.fresh} 深み${s.deep} 持続${s.last}${s.pickNote ? `｜選ぶ時の注意: ${s.pickNote}` : ""}`
 ).join("\n");
 
 /* お客さまの答えのうち、理由に使ってよい項目（画面ではお客さまの言葉のまま出す） */
@@ -107,6 +109,13 @@ ${CATALOG}
 - adventure: 答えから少しだけ外れた1本。ただしお客さまが苦手と言ったものには踏み込みません。強い香りが苦手な方に、甘さや深みが4以上の香りを冒険として出すのは行き過ぎです。
 答えに合う香りを素直に選んでください。有名かどうか、よく売れているかどうかは考えません。同じ3本を誰にでも出すことになっていないか、選ぶ前に答えを読み直してください。
 前に試した香りがある方には、その香り自体は選びません（お客さまはもう知っているので）。感想が「好みではなかった」なら、その香りと数字が近いものも避けます。
+「選ぶ時の注意」が書いてある香りは、その注意を守ります。
+甘さ・爽やかさ・深みがどれも中くらい（2〜3）の香りは、答えのどれかとはっきり結びつく時だけ選びます。迷った時の無難な1本として選ぶと、誰にでも同じ香りを出すことになり、お客さまには「自分のためではない」と伝わります。
+
+# 前に当店のお試しを使ったことのある方
+- 感想が「大好き！似た系統でもっと探したい」なら、closest と similar は前の香りと系統が同じか、4つの数字が近い香りから選びます。
+- 感想が「良かったけど、次は違う系統を試したい」なら、前の香りと系統がはっきりちがう香りを選びます。そのうえで closest には、前の香りの良かったところ（軽さ、清潔感、甘さなど数字に表れる性質）を1つ残した香りを選び、何を変えて何を残したかを理由に書きます。
+- 香りの強さが「ほのかに」なら、closest と similar は持続3以下・深み3以下の香りから選びます。
 
 # 理由の書き方（why）
 - key には、その理由が応えているお客さまの答えの項目を1つ入れます。
@@ -183,7 +192,7 @@ function buildUserMessage(answers, keys, retry) {
   if (answers.nextWish) lines.push(`- （参考）次の希望: ${answers.nextWish}${/フルボトル/.test(answers.nextWish) ? "（フルボトルは画面で別にご案内するので、ここでは次に試すお試し3本を選ぶ）" : ""}`);
   let msg = `${answers.isRepeater ? "前に当店のお試しを使ったことのあるお客さまです。" : "はじめてのお客さまです。"}\n\nお客さまの答え:\n${lines.join("\n")}\n\n（参考）の行は選ぶ時の手がかりにだけ使い、why の key には使いません。`;
   if (retry && retry.reason) {
-    msg += `\n\nこのお客さまには一度3本をお見せしましたが、「${String(retry.reason).slice(0, 60)}」とのことでした。前にお見せした香り（id: ${(retry.excludeIds || []).join(", ")}）は選ばず、この声に応える3本を選び直してください。headline では、声を受けて選び直したことにふれてください。`;
+    msg += `\n\nこのお客さまには一度3本をお見せしましたが、「${String(retry.reason).slice(0, 90)}」とのことでした。前にお見せした香り（id: ${(retry.excludeIds || []).join(", ")}）は選ばず、この声に応える3本を選び直してください。headline では、声を受けて選び直したことにふれてください。`;
   }
   return msg + "\n\n3本（closest, similar, adventure を1本ずつ）を選んでください。";
 }
@@ -260,7 +269,7 @@ exports.handler = async (event) => {
     if (SCENTS.length < 3) throw new Error("no scents: " + LOAD_ERROR);
 
     const retry = body.retry && typeof body.retry === "object" ? {
-      reason: String(body.retry.reason || "").slice(0, 60),
+      reason: String(body.retry.reason || "").slice(0, 90),
       excludeIds: (Array.isArray(body.retry.excludeIds) ? body.retry.excludeIds : []).map(String).filter((id) => BY_ID.has(id)).slice(0, 9),
     } : null;
 

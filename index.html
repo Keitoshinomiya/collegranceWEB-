@@ -1030,7 +1030,7 @@
 .pc .tag{font-size:11px;letter-spacing:.12em}
 </style>
 <link rel="stylesheet" href="/assets/css/new-top.css?v=20261204r">
-  <link rel="stylesheet" href="/assets/css/diagnosis.css?v=20261122a">
+  <link rel="stylesheet" href="/assets/css/diagnosis.css?v=20261213a">
 </head>
 <body>
 
@@ -1836,6 +1836,11 @@
                 <button type="button" onclick="sendDiagFeedbackReason('知っているブランドがいい')">知っているブランドがいい</button>
                 <button type="button" onclick="sendDiagFeedbackReason('その他')">その他</button>
               </div>
+            </div>
+            <div class="dg-other" id="diag-feedback-other" hidden>
+              <label class="dg-sec-p" for="diag-other-text">どんな香りがよかったか、ひとことで教えてください。書いていただいた内容で選び直します（空のままでも大丈夫です）。</label>
+              <textarea id="diag-other-text" maxlength="80" rows="2" placeholder="例：もっと甘いバニラの香りがいい／香りが重く感じる"></textarea>
+              <button type="button" class="dg-other-send" id="diag-other-send" onclick="sendDiagOther()">これで選び直す</button>
             </div>
             <p class="dg-sec-p" id="diag-feedback-thanks" hidden>ありがとうございます。これからの選び方に生かします。</p>
           </div>
@@ -5194,6 +5199,6 @@ window.addEventListener('beforeunload', function(){
 </div>
 <script src="/assets/js/new-top.js?v=20261120e" defer></script>
 <script src="/assets/js/new-sheet.js?v=20261201" defer></script>
-<script src="/assets/js/diagnosis.js?v=20261122a" defer></script>
+<script src="/assets/js/diagnosis.js?v=20261213a" defer></script>
 </body>
 </html>

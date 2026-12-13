@@ -334,6 +334,8 @@
     $('diag-feedback-btns').hidden = false;
     $('diag-feedback-btns').style.display = '';
     $('diag-feedback-reasons').hidden = true;
+    $('diag-feedback-other').hidden = true;
+    $('diag-other-text').value = '';
     $('diag-feedback-thanks').hidden = true;
     $('dg-retry-note').textContent = retryCount >= MAX_RETRY ? '教えていただいた内容は、これからの選び方に生かします。' : '選ぶと、3本を選び直します。';
   };
@@ -350,9 +352,30 @@
     else { $('diag-feedback-reasons').hidden = false; }
   };
   window.sendDiagFeedbackReason = async function(reason){
+    /* 「その他」は、ひとこと書ける欄を出してから送る（2026-12-13） */
+    if(reason === 'その他'){
+      $('diag-feedback-reasons').hidden = true;
+      $('diag-feedback-other').hidden = false;
+      $('diag-other-send').textContent = retryCount >= MAX_RETRY ? '送る' : 'これで選び直す';
+      try { $('diag-other-text').focus(); } catch(e){}
+      return;
+    }
     ev('diagnosis_feedback_reason', { session_id: diagSessionId || '', rating: window.diagFeedbackRating || '', answer: reason, top_pick: (window.diagLastRecIds || [])[0] || '', retry: retryCount });
     try { if(/(^|\.)collegrance\.com$/.test(location.hostname)) postDiagFeedback(window.diagFeedbackRating, reason); } catch(e){}
-    if(retryCount >= MAX_RETRY || reason === 'その他'){
+    retryDiag(reason);
+  };
+  window.sendDiagOther = function(){
+    var text = String($('diag-other-text').value || '').replace(/\s+/g, ' ').trim().slice(0, 80);
+    var reason = text ? 'その他：' + text : 'その他';
+    /* GA4には書いた中身を送らない（あり・なしだけ）。中身は診断結果の記録にだけ残す */
+    ev('diagnosis_feedback_reason', { session_id: diagSessionId || '', rating: window.diagFeedbackRating || '', answer: 'その他', has_text: text ? 'yes' : 'no', top_pick: (window.diagLastRecIds || [])[0] || '', retry: retryCount });
+    try { if(/(^|\.)collegrance\.com$/.test(location.hostname)) postDiagFeedback(window.diagFeedbackRating, reason); } catch(e){}
+    $('diag-feedback-other').hidden = true;
+    if(!text){ $('diag-feedback-thanks').hidden = false; return; }
+    retryDiag(text);
+  };
+  async function retryDiag(reason){
+    if(retryCount >= MAX_RETRY){
       $('diag-feedback-reasons').hidden = true;
       $('diag-feedback-thanks').hidden = false;
       return;

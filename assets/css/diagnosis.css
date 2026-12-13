@@ -142,3 +142,8 @@ textarea.dg-field{min-height:110px;resize:vertical}
 
 #diagnosis-modal [hidden]{display:none !important}
 #diagnosis-modal h3[tabindex]:focus,#diagnosis-modal .dg-wait-t:focus{outline:none}
+/* 「その他」のひとこと欄（2026-12-13） */
+.dg-other{display:flex;flex-direction:column;gap:8px}
+.dg-other textarea{width:100%;box-sizing:border-box;min-height:64px;padding:10px 12px;border:1px solid var(--brand-line,#e6e5e1);border-radius:6px;font-family:inherit;font-size:16px;line-height:1.6;color:var(--brand-ink,#1a1a1a);background:#fff;resize:vertical}
+.dg-other textarea:focus{outline:none;border-color:var(--brand-ink,#1a1a1a)}
+.dg-other-send{min-height:48px;border:0;border-radius:6px;background:var(--brand-ink,#1a1a1a);color:#fff;font-family:inherit;font-size:14px;cursor:pointer}

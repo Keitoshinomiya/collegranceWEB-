@@ -3153,13 +3153,25 @@ function buildHandoffUrl(){
     if((gw && gw.checked) || cartHasGiftSet()) p.set('gw', getGiftMeta(true).mode === 'direct' ? 'd' : 's');
   } catch(e){}
   try {
-    var ds = JSON.parse(localStorage.getItem('clg_diag_session') || '{}');
-    if(ds && ds.sessionId) p.set('ds', String(ds.sessionId).slice(0, 64));
+    var dsid = clgDiagSessionId();
+    if(dsid) p.set('ds', dsid.slice(0, 64));
   } catch(e){}
   p.set('utm_source', 'line');
   p.set('utm_medium', 'inapp_handoff');
   p.set('openExternalBrowser', '1');
   return location.origin + '/?' + p.toString();
+}
+
+/* 診断の印：診断から30日を過ぎたら注文に付けない（2026-12-13。idの中の時刻で判定） */
+function clgDiagFresh(id){
+  var m = /^diag_(\d{12,14})_/.exec(String(id || ''));
+  return !!m && (Date.now() - Number(m[1])) <= 30 * 24 * 3600 * 1000;
+}
+function clgDiagSessionId(){
+  var id = '';
+  try { id = (JSON.parse(localStorage.getItem('clg_diag_session') || '{}') || {}).sessionId || ''; } catch(e){}
+  if(!clgDiagFresh(id)){ id = ''; try { id = sessionStorage.getItem('clg_handoff_ds') || ''; } catch(e){} }
+  return clgDiagFresh(id) ? String(id) : '';
 }
 
 /* 決済ボタン下の任意リンク: LINE内ブラウザで、カートに商品があり、引き継ぎを断っていない時だけ出す */
@@ -3843,9 +3855,7 @@ async function doCheckout(){
 
   /* Channel & diagnosis metadata */
   var ch = (window.CLGTracking && window.CLGTracking.getChannelData()) || {};
-  var diagSession = '';
-  try { var ds = JSON.parse(localStorage.getItem('clg_diag_session') || '{}'); diagSession = ds.sessionId || ''; } catch(e){}
-  if(!diagSession){ try { diagSession = sessionStorage.getItem('clg_handoff_ds') || ''; } catch(e){} }
+  var diagSession = clgDiagSessionId();
 
   /* LINE Friend ID（LINE経由訪問時に ?lfid= で保存されたID） */
   var lineFriendId = '';

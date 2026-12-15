@@ -6,6 +6,13 @@
  * いつ出る：本文の最初の商品カードを過ぎたら（無ければ25%読んだら）。フッターが見えたら隠す。×で閉じたらその回は出さない。
  * 計測：article_bar_view（1回）／article_bar_click（product_id・pos）／article_bar_close
  * 価格は出さない（記事のカードの価格は古いことがあるため）。割引の率は data/samples.json を読む。 */
+/* LINEの配信から記事へ直接来た人の友だち番号を覚える（トップの ?lfid= 取り込みと同じ置き場所・2026-12-15） */
+(function(){
+  try {
+    var f = new URLSearchParams(location.search).get('lfid');
+    if(f && /^[a-zA-Z0-9-]{6,64}$/.test(f)) localStorage.setItem('clg_line_friend_id', f);
+  } catch(e){}
+})();
 (function(){
   if(!document.querySelector('.article-body')) return;
   var KEY = 'clg_artbar_closed';

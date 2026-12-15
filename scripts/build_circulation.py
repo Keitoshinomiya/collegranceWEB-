@@ -403,7 +403,7 @@ def breadcrumb_visible(title):
 
 MARK_TRYBAR_S = "<!-- ART-TRY-BAR:START -->"
 MARK_TRYBAR_E = "<!-- ART-TRY-BAR:END -->"
-TRYBAR_BLOCK = (MARK_TRYBAR_S + '<script src="/assets/js/article-try-bar.js?v=20261215a" defer></script>' + MARK_TRYBAR_E)
+TRYBAR_BLOCK = (MARK_TRYBAR_S + '<script src="/assets/js/article-try-bar.js?v=20261215b" defer></script>' + MARK_TRYBAR_E)
 
 
 def replace_between(text, start, end, new_block):

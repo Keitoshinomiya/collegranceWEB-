@@ -1991,7 +1991,7 @@ function imgPicture(src, alt, opts){
 /* ===== LOAD PRODUCTS ===== */
 async function loadProducts(){
   try {
-    const r = await fetch('products.json?v=20261215a');
+    const r = await fetch('products.json?v=20261215b');
     if(!r.ok) throw new Error('HTTP ' + r.status);
     PRODUCTS = await r.json();
     PRODUCTS.forEach(p => {

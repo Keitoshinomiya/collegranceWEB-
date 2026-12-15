@@ -678,6 +678,7 @@ async function loadProducts(){
     const r=await fetch('products.json');
     if(!r.ok)throw new Error(`HTTP ${r.status}`);
     PRODUCTS=await r.json();
+    PRODUCTS.forEach(p=>{ if(p.fullbottleOff) p.inStock=false; }); /* お試しだけ売る香りはフルボトルを出さない（2026-12-15） */
     PRODUCTS.forEach(p=>{if(!p.sellPrice)p.sellPrice=calcPrice(p.cost)});
   }catch(e){
     console.error('Failed to load products',e);

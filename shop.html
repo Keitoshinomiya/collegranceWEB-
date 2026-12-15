@@ -1600,6 +1600,8 @@ async function loadProducts(){
     const r = await fetch('products.json');
     if(!r.ok) throw new Error('HTTP ' + r.status);
     PRODUCTS = await r.json();
+    /* fullbottleOff＝フルボトルは止めてお試しだけ売る香り（2026-12-15）。この旧売り場はフルボトル用なので出さない */
+    PRODUCTS.forEach(function(p){ if(p.fullbottleOff) p.inStock = false; });
     PRODUCTS.forEach(p => {
       if(!p.sellPrice) p.sellPrice = calcPrice(p.cost);
       if(!p.type) p.type = 'fullbottle';

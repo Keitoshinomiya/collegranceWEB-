@@ -1991,7 +1991,7 @@ function imgPicture(src, alt, opts){
 /* ===== LOAD PRODUCTS ===== */
 async function loadProducts(){
   try {
-    const r = await fetch('products.json?v=20261204a');
+    const r = await fetch('products.json?v=20261215a');
     if(!r.ok) throw new Error('HTTP ' + r.status);
     PRODUCTS = await r.json();
     PRODUCTS.forEach(p => {
@@ -2052,7 +2052,7 @@ async function loadProducts(){
 function injectProductSchema(){
   try{
     var items = PRODUCTS
-      .filter(function(p){ return p.inStock !== false && p.sellPrice && (p.nameJa || p.name); })
+      .filter(function(p){ return p.inStock !== false && !p.fullbottleOff && p.sellPrice && (p.nameJa || p.name); })
       .sort(function(a,b){ return (b.salesCount||0) - (a.salesCount||0); })
       .slice(0, 30)
       .map(function(p, i){
@@ -2429,7 +2429,7 @@ function renderCard(p){
     priceMain = '<span class="pc-label">お試し1.5mL</span><span class="pc-price">&yen;' + sPrice.toLocaleString() + '</span>';
     priceSub = sampleBundleShort();
     btnHtml = '<button type="button" class="pc-btn" onclick="event.stopPropagation();addSampleCart(' + p.id + ',\'card\')">お試しをカートへ</button>' +
-      '<button type="button" class="pc-btn2" onclick="event.stopPropagation();openProductSheet(' + p.id + ',\'card_full\',\'full\')">フルボトル &yen;' + price.toLocaleString() + ' &rsaquo;</button>';
+      (p.fullbottleOff ? '' : '<button type="button" class="pc-btn2" onclick="event.stopPropagation();openProductSheet(' + p.id + ',\'card_full\',\'full\')">フルボトル &yen;' + price.toLocaleString() + ' &rsaquo;</button>');
   } else {
     priceMain = '<span class="pc-label">' + (p.size || 'フルボトル') + '</span><span class="pc-price">&yen;' + price.toLocaleString() + '</span>';
     priceSub = p.tester ? 'テスター品・送料無料' : '送料無料';
@@ -2508,6 +2508,9 @@ function renderProductSheet(p){
   var sPrice = p.samplePrice || SAMPLE_PRICE_DEFAULT;
   var fulls = variantSiblings(p);
   if(!fulls.length) fulls = [p];
+  /* fullbottleOff＝フルボトルは止めてお試しだけ売る（2026-12-15 001ウーマン再入荷） */
+  fulls = fulls.filter(function(v){ return !v.fullbottleOff; });
+  if(sell && !fulls.length && _sheetPick && _sheetPick.id === p.id) _sheetPick.size = 'sample';
   var pick = _sheetPick && _sheetPick.id === p.id ? _sheetPick.size : (sell ? 'sample' : String(p.id));
   var check = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#3a7d44" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.2l6.8 2.4v5.2c0 4.5-2.9 7.6-6.8 9-3.9-1.4-6.8-4.5-6.8-9V5.6L12 3.2zM9.2 11.6l2 2 3.6-3.8"/></svg>';
 
@@ -2521,7 +2524,7 @@ function renderProductSheet(p){
       '<button type="button" class="ps-sub" onclick="closeSampleLP();openCasePicker(' + p.id + ',\'sheet\')">ケース付きで &yen;' + (sPrice + sampleCasePrice()).toLocaleString() + '（12色から選ぶ）</button>' +
     '</div>';
   }
-  fullBlock = '<div class="ps-blk' + (pick !== 'sample' ? ' on' : '') + '">' +
+  if(fulls.length) fullBlock = '<div class="ps-blk' + (pick !== 'sample' ? ' on' : '') + '">' +
     fulls.map(function(v, i){
       return (i ? '<div class="ps-blk-sep"></div>' : '') +
         '<div class="ps-blk-head"><span class="ps-opt-txt"><b>フルボトル ' + (v.size || '') + '</b><small>' + (v.tester ? 'テスター品（外箱なし等）・送料無料' : '本物のボトルをそのまま・送料無料') + '</small></span><span class="ps-opt-price">&yen;' + v.sellPrice.toLocaleString() + '</span></div>' +
@@ -2553,7 +2556,7 @@ function renderProductSheet(p){
       (p.customerAvgRating ? '<button type="button" class="ps-rating" onclick="closeSampleLP();openReviewModal(' + p.id + ')"><span class="pc-stars">' + renderStars(p.customerAvgRating) + '</span> ' + p.customerAvgRating.toFixed(1) + '・' + p.customerReviewCount + '名の声を見る &rarr;</button>' : '') +
       (productArticles(p).length ? '<button type="button" class="ps-rating" onclick="sheetScrollToArts()">この香りの読みもの ' + productArticles(p).length + '本 &darr;</button>' : '') +
       '</div>' +
-      (p.tester ? '<div class="p-tester-note">' + (p.testerNote || 'テスター品のため外装箱が無地の白箱となり、その分お安くご提供しております。販売品と同じ中身として流通しているテスター品（並行輸入品）です。') + '</div>' : '') +
+      (p.tester && !p.fullbottleOff ? '<div class="p-tester-note">' + (p.testerNote || 'テスター品のため外装箱が無地の白箱となり、その分お安くご提供しております。販売品と同じ中身として流通しているテスター品（並行輸入品）です。') + '</div>' : '') +
       notesHtml +
       '<div class="ps-blocks">' + blocks + '</div>' +
       '<div class="ps-trust">' +
@@ -3490,7 +3493,7 @@ function ga4Event(name, params){
 
 function addCart(id){
   var p = PRODUCTS.find(function(x){ return x.id === id; });
-  if(!p) return;
+  if(!p || p.fullbottleOff) return;
   var ex = cart.find(function(x){ return cartKey(x) === String(id); });
   if(ex){ ex.qty++; } else { cart.push(Object.assign({}, p, {qty:1})); }
   /* GA4: add_to_cart + diagnosis attribution */

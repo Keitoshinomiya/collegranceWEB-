@@ -32,7 +32,8 @@ PRICE_OVERRIDES = {
 with open('products.json') as f:
     products = json.load(f)
 
-instock = [x for x in products if x.get('inStock') != False]
+# fullbottleOff＝フルボトルは売らずお試しだけ売る香り（2026-12-15）。フルボトル価格の検査から外す
+instock = [x for x in products if x.get('inStock') != False and not x.get('fullbottleOff')]
 errors = []
 warnings = []
 verbose = '--verbose' in sys.argv

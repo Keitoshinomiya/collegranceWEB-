@@ -239,7 +239,7 @@ exports.handler = async (event) => {
           console.warn('[price] unknown product:', { productId: item.productId, ip });
           return { statusCode: 400, body: JSON.stringify({ error: 'お取り扱いのない商品が含まれています。ページを再読み込みしてカートをご確認ください' }) };
         }
-        if (p.inStock === false) {
+        if (p.inStock === false || p.fullbottleOff) { /* fullbottleOff＝お試しだけ売る香り（2026-12-15） */
           return { statusCode: 400, body: JSON.stringify({ error: `「${p.nameJa || p.name}」は在庫切れになりました。カートから外してお進みください` }) };
         }
         if (item.price !== p.sellPrice) {

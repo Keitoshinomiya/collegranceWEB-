@@ -278,7 +278,8 @@
     "stripePriceId": "price_existing_10",
     "source": "purchase_history",
     "tester": true,
-    "inStock": false,
+    "inStock": true,
+    "fullbottleOff": true,
     "variantGroup": "001-woman",
     "variants": [
       10,

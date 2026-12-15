@@ -401,6 +401,11 @@ def breadcrumb_visible(title):
 # 5. マーカー注入ユーティリティ
 # ============================================================
 
+MARK_TRYBAR_S = "<!-- ART-TRY-BAR:START -->"
+MARK_TRYBAR_E = "<!-- ART-TRY-BAR:END -->"
+TRYBAR_BLOCK = (MARK_TRYBAR_S + '<script src="/assets/js/article-try-bar.js?v=20261215a" defer></script>' + MARK_TRYBAR_E)
+
+
 def replace_between(text, start, end, new_block):
     """マーカー間を置換。無ければ None を返す。"""
     i = text.find(start)
@@ -704,6 +709,11 @@ def main():
         if out is not None:
             html = out
             n_bc += 1
+
+        # 記事の下の「この記事の香りを1.5mLで試す」バー（2026-12-15）
+        out = inject(html, MARK_TRYBAR_S, MARK_TRYBAR_E, TRYBAR_BLOCK, "</body>", before=True)
+        if out is not None:
+            html = out
 
         open(path, "w", encoding="utf-8").write(html)
 

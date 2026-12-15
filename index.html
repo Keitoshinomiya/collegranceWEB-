@@ -124,7 +124,9 @@
     .cart-toast .ct-sub{font-size:.62rem;color:#f3d98b;letter-spacing:.02em}
     .cart-toast .ct-go{font-size:.6rem;color:#bbb;text-decoration:underline;text-underline-offset:2px}
     .cart-toast.show{cursor:pointer}
-    .cart-toast{position:fixed;bottom:-80px;left:50%;transform:translateX(-50%);background:#1a1a1a;color:#fff;padding:12px 24px;border-radius:8px;font-family:var(--font);font-size:.68rem;letter-spacing:.04em;display:flex;align-items:center;gap:10px;z-index:10001;box-shadow:0 4px 20px rgba(0,0,0,.25);transition:bottom .4s cubic-bezier(.34,1.56,.64,1);white-space:nowrap}
+    .cart-toast{position:fixed;bottom:-80px;left:50%;transform:translateX(-50%);background:#1a1a1a;color:#fff;padding:12px 24px;border-radius:8px;font-family:var(--font);font-size:.68rem;letter-spacing:.04em;display:flex;align-items:center;gap:10px;z-index:10001;box-shadow:0 4px 20px rgba(0,0,0,.25);transition:bottom .4s cubic-bezier(.34,1.56,.64,1),visibility 0s linear .4s;white-space:nowrap;visibility:hidden;pointer-events:none}
+    /* 2026-12-15 縦長の通知が隠れきらず画面下のボタンを覆っていたので、隠す時は見えなくして押せなくする */
+    .cart-toast.show{visibility:visible;pointer-events:auto;transition:bottom .4s cubic-bezier(.34,1.56,.64,1),visibility 0s}
     .cart-toast.show{bottom:100px}
     .cart-toast svg{flex-shrink:0}
     @media(max-width:767px){.cart-toast.show{bottom:80px}}
@@ -3586,7 +3588,7 @@ function showCartToast(productName){
   }
   var go = document.createElement('span'); go.className = 'ct-go'; go.textContent = 'カートを見る ›';
   msg.appendChild(go);
-  toast.onclick = function(){ toast.classList.remove('show'); try { openCart(); } catch(e){} try { if(typeof gtag==='function') gtag('event','cart_toast_open',{has_hint: hint ? 1 : 0}); } catch(e){} };
+  toast.onclick = function(){ toast.classList.remove('show'); try { if(typeof closeSampleLP==='function') closeSampleLP(); } catch(e){} try { openCart(); } catch(e){} try { if(typeof gtag==='function') gtag('event','cart_toast_open',{has_hint: hint ? 1 : 0}); } catch(e){} };
   if(cartToastTimer) clearTimeout(cartToastTimer);
   toast.classList.add('show');
   /* カートバッジのバウンス */

@@ -361,25 +361,6 @@
     "amazonAsin": null
   },
   {
-    "code": "P_81",
-    "brand": "COACH",
-    "brandEn": "COACH",
-    "name": "コーチ ラブ",
-    "nameEn": "コーチ ラブ",
-    "spec": "EDT",
-    "size": "30mL",
-    "gender": "",
-    "cost": 2950,
-    "sellPrice": 6740,
-    "notes": "Pink Pepper, Jasmine, Cedarwood",
-    "description": "",
-    "existsInProductsJson": true,
-    "productsJsonId": 81,
-    "samplePrice": null,
-    "salesCount": 0,
-    "amazonAsin": null
-  },
-  {
     "code": "P_90",
     "brand": "Salvatore Ferragamo",
     "brandEn": "Salvatore Ferragamo",
@@ -773,22 +754,6 @@
     "productsJsonId": 60
   },
   {
-    "code": "P_109",
-    "brand": "LOEWE",
-    "brandEn": "LOEWE",
-    "name": "【テスター】 ロエベ 001 ウーマン 【EDT】",
-    "nameEn": "ロエベ 001 ウーマン 【EDT】 (Tester)",
-    "spec": "EDT",
-    "size": "100mL",
-    "gender": "",
-    "cost": 9150,
-    "sellPrice": 14760,
-    "notes": "",
-    "description": "",
-    "existsInProductsJson": true,
-    "productsJsonId": 109
-  },
-  {
     "code": "P_153",
     "brand": "Calvin Klein",
     "brandEn": "Calvin Klein",
@@ -870,5 +835,21 @@
     "samplePrice": 1350,
     "salesCount": 21,
     "amazonAsin": "B0FSKQWRJM"
+  },
+  {
+    "code": "P_10",
+    "brand": "LOEWE",
+    "brandEn": "LOEWE",
+    "name": "001ウーマン",
+    "nameEn": "001 Woman",
+    "spec": "EDT",
+    "size": "100ml",
+    "gender": "",
+    "cost": 9180,
+    "sellPrice": 14800,
+    "notes": "Musk, Linen, Peony",
+    "description": "",
+    "existsInProductsJson": true,
+    "productsJsonId": 10
   }
 ]

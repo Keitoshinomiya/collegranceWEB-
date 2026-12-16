@@ -75,6 +75,10 @@
   .eyebrow{font-size:12px;letter-spacing:.18em;color:var(--teal)}
   h1{font-size:26px;line-height:1.45;margin:4px 0 0;font-weight:var(--brand-heading-weight,800);letter-spacing:.04em;text-wrap:balance}
   .lead{color:var(--sub);font-size:14px;margin:0}
+  .sale{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0;font-size:14px}
+  .sale[hidden]{display:none}
+  .sale b{background:#a5252b;color:#fff;padding:3px 9px;font-size:14px;letter-spacing:.02em}
+  .sale s{color:var(--sub)}
   .price-row{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
   .price{font-size:30px;font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:.02em}
   .price small{font-size:13px;font-weight:400;color:var(--sub);margin-left:4px}
@@ -308,6 +312,7 @@
           <p class="subt">お試し香水3本＋香水ケース＋コットンポーチ</p>
         </div>
         <p class="lead"><b class="promise-h">好みが分からない人に、3つ試せる香水ギフト。</b><br>香りの好みは、本人にしか分かりません。だから、試せる1.5mLを3本。ポーチとケースを付けて、ギフト仕様でお届けします。</p>
+        <p class="sale" id="sale" hidden></p>
         <div class="price-row">
           <span class="price" id="price">¥2,980<small>税込</small></span>
           <span class="ship">送料込み</span>
@@ -522,7 +527,11 @@ function toggleMobileNav(){
     $('thumbs').appendChild(b);
   });
 
-  function priceOf(p){ return CFG.basePrice + p.reduce(function(s, no){ return s + byNo[no].surcharge; }, 0); }
+  /* 期間限定の割引（gift-set.json の sale）。決済（netlify/lib/gift-set.js）と同じ計算 */
+  function sale(){ var s = CFG && CFG.sale, n = Date.now(); return (s && s.rate > 0 && s.rate < 1 && n >= Date.parse(s.start) && n < Date.parse(s.end)) ? s : null; }
+  function off(v){ var s = sale(); return s ? Math.round(v * (1 - s.rate)) : v; }
+  function regularOf(p){ return CFG.basePrice + p.reduce(function(s, no){ return s + byNo[no].surcharge; }, 0); }
+  function priceOf(p){ return off(regularOf(p)); }
 
   function build(){
     CFG.scents.forEach(function(s){ byNo[s.no] = s; });
@@ -574,7 +583,7 @@ function toggleMobileNav(){
     caseId = firstCase ? firstCase.id : '';
     /* 価格表 */
     $('ptable').innerHTML = CFG.scents.map(function(s){
-      return '<tr><td>' + esc(s.name) + (s.soldOut ? '（品切れ中）' : '') + '</td><td>' + esc(s.family) + '</td><td class="r">' + (s.surcharge ? '+' + s.surcharge + '円' : '—') + '</td><td class="r c4">' + yen(CFG.basePrice + s.surcharge * 3) + '</td></tr>';
+      return '<tr><td>' + esc(s.name) + (s.soldOut ? '（品切れ中）' : '') + '</td><td>' + esc(s.family) + '</td><td class="r">' + (s.surcharge ? '+' + s.surcharge + '円' : '—') + '</td><td class="r c4">' + yen(off(CFG.basePrice + s.surcharge * 3)) + '</td></tr>';
     }).join('');
     /* 贈る相手で選ぶ（押すと3本が置き換わる。売り止めの香りを含む案は押せない） */
     PRESETS.forEach(function(pr){
@@ -599,7 +608,7 @@ function toggleMobileNav(){
     $('scent-n').textContent = available.length;
     $('pick-more').addEventListener('toggle', function(){ if($('pick-more').open) ga('gift_list_open', {}); });
     render();
-    try { gtag('event', 'view_item', { currency: 'JPY', value: CFG.basePrice, items: [{ item_id: String(CFG.productId), item_name: CFG.name, item_brand: 'COLLEGRANCE', item_category: 'gift', price: CFG.basePrice, quantity: 1 }] }); } catch(e){}
+    try { gtag('event', 'view_item', { currency: 'JPY', value: off(CFG.basePrice), items: [{ item_id: String(CFG.productId), item_name: CFG.name, item_brand: 'COLLEGRANCE', item_category: 'gift', price: off(CFG.basePrice), quantity: 1 }] }); } catch(e){}
   }
 
   /* 届く日の目安：発送＝ご注文から2営業日以内（最早＝1営業日後・最遅＝2営業日後。土日を除く・祝日は見ない→「頃」）、ネコポスは発送の翌日〜翌々日着。
@@ -732,8 +741,10 @@ function toggleMobileNav(){
     if(!full && $('pick-more') && !$('pick-more').open) $('pick-more').open = true;
     var fill = CFG.scents.filter(function(s){ return !s.soldOut; }).map(function(s){ return s.no; });
     var shown = full ? picks : picks.concat(fill.slice(0, CFG.picks - picks.length));
-    var p = shown.length === CFG.picks ? priceOf(shown) : CFG.basePrice;
+    var p = shown.length === CFG.picks ? priceOf(shown) : off(CFG.basePrice);
     $('price').innerHTML = yen(p) + '<small>税込</small>';
+    var sl = sale(); $('sale').hidden = !sl;
+    if(sl) $('sale').innerHTML = '<b>' + esc(sl.label) + '</b><s>通常 ' + yen(shown.length === CFG.picks ? regularOf(shown) : CFG.basePrice) + '</s><span>' + esc(sl.until) + '</span>';
     $('bar-p').textContent = yen(p);
     if(bump){ [$('price'), $('bar-p')].forEach(function(e){ e.classList.add('bump'); setTimeout(function(){ e.classList.remove('bump'); }, 400); }); }
     var left = CFG.picks - picks.length;
@@ -809,8 +820,12 @@ function toggleMobileNav(){
   };
 
   updateBadge();
-  fetch('data/gift-set.json?v=20261010a').then(function(r){ if(!r.ok) throw new Error('HTTP ' + r.status); return r.json(); }).then(function(cfg){
+  fetch('data/gift-set.json?v=20261216a').then(function(r){ if(!r.ok) throw new Error('HTTP ' + r.status); return r.json(); }).then(function(cfg){
     CFG = cfg; build();
+    /* 割引中は検索エンジン向けの値段も画面と同じにする */
+    if(sale()) Array.prototype.forEach.call(document.querySelectorAll('script[type="application/ld+json"]'), function(el){
+      try { var d = JSON.parse(el.textContent); if(d['@type'] !== 'Product') return; d.offers.lowPrice = String(off(+d.offers.lowPrice)); d.offers.highPrice = String(off(+d.offers.highPrice)); el.textContent = JSON.stringify(d); } catch(e){}
+    });
   }).catch(function(){
     $('sumline').textContent = '読み込みに失敗しました。ページを再読み込みしてください。';
   });

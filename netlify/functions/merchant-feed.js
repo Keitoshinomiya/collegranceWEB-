@@ -27,8 +27,10 @@ try { PRODUCTS = require('../../products.json'); } catch (e) { console.error('[f
 try { SAMPLES = require('../../data/samples.json'); } catch (e) { console.error('[feed] samples.json', e.message); }
 try { GIFT = require('../../data/gift-set.json'); } catch (e) { console.error('[feed] gift-set.json', e.message); }
 
+// ギフトセットの期間限定割引（gift-set.json の sale）。決済と同じ判定
+const giftSale = () => { const s = GIFT && GIFT.sale, n = Date.now(); return !!(s && s.rate > 0 && n >= Date.parse(s.start) && n < Date.parse(s.end)); };
 const clean = (s) => String(s == null ? '' : s).replace(/[\t\r\n]+/g, ' ').trim();
-const COLS = ['id', 'title', 'description', 'link', 'image_link', 'availability', 'price', 'brand', 'condition',
+const COLS = ['id', 'title', 'description', 'link', 'image_link', 'availability', 'price', 'sale_price', 'sale_price_effective_date', 'brand', 'condition',
   'identifier_exists', 'google_product_category', 'product_type', 'shipping', 'custom_label_0', 'custom_label_1', 'ads_redirect'];
 
 function bundleText() {
@@ -82,6 +84,7 @@ function rows() {
       image_link: 'https://images.collegrance.com/assets/images/gift/gift_contents.jpg',
       availability: GIFT.soldOut ? 'out_of_stock' : 'in_stock',
       price: GIFT.basePrice + ' JPY',
+      ...(giftSale() ? { sale_price: Math.round(GIFT.basePrice * (1 - GIFT.sale.rate)) + ' JPY', sale_price_effective_date: GIFT.sale.start + '/' + GIFT.sale.end } : {}),
       brand: 'COLLEGRANCE',
       condition: 'new',
       identifier_exists: 'no',

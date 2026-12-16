@@ -4,6 +4,7 @@
   "name": "選べる3本ギフトセット",
   "size": "1.5ml×3本",
   "basePrice": 2980,
+  "sale": { "_comment": "期間限定の割引（2026-12-16 四宮さん）。start以上・end未満の間だけ、追加料金も含めた合計に rate を掛けて引く（四捨五入）。決済・ページ・カート・Googleの商品データが同じ値を読む。LINEのクーポン画像もこの自動割引を指す", "start": "2026-12-16T00:00:00+09:00", "end": "2026-12-26T00:00:00+09:00", "rate": 0.1, "label": "10%OFF", "until": "12/25（金）23:59まで" },
   "picks": 3,
   "image": "assets/images/gift/gift_main.jpg?v=2",
   "soldOut": false,

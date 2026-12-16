@@ -16,6 +16,18 @@ const CASE_BY_ID = Object.fromEntries(CONFIG.cases.map((c) => [c.id, c]));
 const CASE_BY_NAME = Object.fromEntries(CONFIG.cases.map((c) => [c.name, c]));
 const PRODUCT_ID = CONFIG.productId;
 
+/** いま有効な期間限定割引（data/gift-set.json の sale）。期間外・未設定は null */
+function activeSale(now) {
+  const s = CONFIG.sale;
+  const t = now == null ? Date.now() : now;
+  if (!s || !(s.rate > 0 && s.rate < 1)) return null;
+  return t >= Date.parse(s.start) && t < Date.parse(s.end) ? s : null;
+}
+function salePrice(regular, now) {
+  const s = activeSale(now);
+  return s ? Math.round(regular * (1 - s.rate)) : regular;
+}
+
 function isGiftSetItem(item) {
   return !!item && (String(item.productId) === String(PRODUCT_ID) || (item.giftSet && typeof item.giftSet === 'object'));
 }
@@ -47,7 +59,7 @@ function resolveGiftSet(giftSet) {
 
   // 並び順は No 順に揃える（同じ組み合わせは同じ行・同じ表記にする）
   scents.sort((a, b) => a.no.localeCompare(b.no));
-  const unitAmount = CONFIG.basePrice + scents.reduce((sum, s) => sum + s.surcharge, 0);
+  const unitAmount = salePrice(CONFIG.basePrice + scents.reduce((sum, s) => sum + s.surcharge, 0));
   return {
     ok: true,
     scents,
@@ -91,6 +103,8 @@ module.exports = {
   PRODUCT_ID,
   SCENT_BY_NO,
   CASE_BY_ID,
+  activeSale,
+  salePrice,
   isGiftSetItem,
   resolveGiftSet,
   parseMetaValue,

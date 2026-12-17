@@ -300,6 +300,12 @@ def esc(s):
             .replace(">", "&gt;").replace('"', "&quot;"))
 
 
+def img_src(path):
+    """<img>のsrc。外部の写真（http〜）には先頭の / を付けない（付けて写真切れになっていた 2026-12-17）"""
+    p = disp_img(path)
+    return p if p.startswith("http") else "/" + p
+
+
 def disp_img(path):
     """表示用画像パス: webp siblingがあればwebpを返す（og/JSON-LDは元のまま）"""
     base, ext = os.path.splitext(path)
@@ -329,7 +335,7 @@ def related_cards(items):
     for a in items:
         cards += f"""
     <a class="cg-rel-card" href="/{a['link']}" onclick="typeof gtag!=='undefined'&&gtag('event','click_related_article',{{'event_category':'circulation','event_label':'{a['link']}'}});">
-      <img src="/{disp_img(a['image'])}" alt="{esc(a['title'])}" loading="lazy">
+      <img src="{img_src(a['image'])}" alt="{esc(a['title'])}" loading="lazy">
       <div class="cg-rel-body">
         <div class="cg-rel-cat">{a['category']}</div>
         <div class="cg-rel-title">{esc(a['title'])}</div>
@@ -492,7 +498,7 @@ def hub_page_html(hub, items, all_hubs_with_items):
     for a in items:
         cards += f"""
       <a class="cg-rel-card" href="/{a['link']}">
-        <img src="/{disp_img(a['image'])}" alt="{esc(a['title'])}" loading="lazy">
+        <img src="{img_src(a['image'])}" alt="{esc(a['title'])}" loading="lazy">
         <div class="cg-rel-body">
           <div class="cg-rel-cat">{a['category']} / {a['date'].replace('-', '.')}</div>
           <div class="cg-rel-title">{esc(a['title'])}</div>
@@ -591,6 +597,10 @@ def hub_page_html(hub, items, all_hubs_with_items):
 # 8. journal.html / index.html の静的グリッド
 # ============================================================
 
+CAT_JA = {"REVIEW": "レビュー", "RANKING": "ランキング", "KNOWLEDGE": "香水の基礎", "LIFESTYLE": "暮らしと香り",
+          "TREND": "トレンド", "HOW TO": "使い方", "TRIVIA": "豆知識"}
+
+
 def journal_static_cards(articles):
     pub = [a for a in articles if a["date"] <= TODAY]
     pub.sort(key=lambda a: a["date"], reverse=True)
@@ -600,7 +610,7 @@ def journal_static_cards(articles):
 <a href="{a['link']}" class="journal-card">
   <img class="journal-card-img" src="{disp_img(a['image'])}" alt="{esc(a['title'])}" loading="lazy">
   <div class="journal-card-body">
-    <div class="journal-card-meta"><span class="journal-card-cat">{a['category']}</span><span class="journal-card-date">{a['date'].replace('-', '.')}</span></div>
+    <div class="journal-card-meta"><span class="journal-card-cat">{CAT_JA.get(a['category'], a['category'])}</span><span class="journal-card-date">{a['date'].replace('-', '.')}</span></div>
     <div class="journal-card-title">{esc(a['title'])}</div>
     <div class="journal-card-excerpt">{esc(a['excerpt'])}</div>
   </div>
@@ -624,8 +634,8 @@ def hubnav_block(hubs_with_items):
     chips = "".join(
         f'<a href="/guide-{h[0]}.html">{h[3]}</a>' for h in hubs_with_items)
     return f"""{MARK_HUBNAV_S}
-<div style="max-width:1000px;margin:0 auto 26px;padding:0 20px">
-  <div style="font-size:.62rem;letter-spacing:.16em;color:#b09a6a;text-align:center;margin-bottom:12px">GUIDES — テーマから探す</div>
+<div class="jl-guides">
+  <h2 class="jl-h">ブランド・テーマから探す</h2>
   <div class="cg-hub-chips">{chips}</div>
 </div>
 {CIRCULATION_CSS}

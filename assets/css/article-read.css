@@ -1,0 +1,83 @@
+/* 記事ページの読みやすさ（2026-12-17）。scripts/build_article_layout.py が全記事に読み込ませる。
+   記事のアクセスの83%がスマホなので、スマホを基準に書いて、広い画面だけ足す。 */
+.ar-head.article-header{background:none!important;max-width:760px;margin:0 auto 8px;padding:20px 20px 0;text-align:left}
+.ar-head::before,.ar-head::after{display:none!important}
+.ar-meta{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;font-size:12px;line-height:1.6;color:#5f5f5c;margin-bottom:10px}
+.ar-meta b{display:inline-block;font-weight:600;color:#1a1a1a;background:#eef6f6;border-radius:3px;padding:2px 8px}
+.ar-head .article-title{font-size:22px;line-height:1.5;letter-spacing:.01em;max-width:none;margin:0 0 16px;text-align:left;word-break:auto-phrase;overflow-wrap:anywhere;text-wrap:pretty}
+.ar-head .article-title br{display:none}
+.ar-fig{margin:0 -20px}
+.ar-hero{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;background:#f3f2ee}
+.ar-fig figcaption{font-size:12px;line-height:1.7;color:#767672;padding:8px 20px 0}
+
+article.article-container,article:has(>.ar-head){padding-top:0!important;margin-top:0!important}
+.cg-bc{font-size:11px!important;line-height:1.6;color:#767672!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:760px!important}
+.cg-bc a{color:#767672!important}
+
+/* 本文 */
+.article-body{max-width:760px;padding:20px 20px 48px!important;font-size:16px;line-height:1.95;letter-spacing:.01em;color:#222;margin-top:0!important}
+.article-body p{margin-bottom:1.5em}
+.article-body h2{font-size:21px;line-height:1.5;margin:56px 0 20px;padding:0 0 12px;scroll-margin-top:84px;word-break:auto-phrase}
+.article-body h3{font-size:17px;line-height:1.6;margin:36px 0 12px;word-break:auto-phrase}
+.article-body .article-image{margin:28px 0 12px;border-radius:6px}
+
+/* 目次 */
+.ar-toc{background:#f7f6f3;border-radius:8px;padding:18px 20px 10px;margin:28px 0 8px}
+.article-body .ar-toc p{font-size:13px;font-weight:700;margin:0 0 6px;line-height:1.6}
+.ar-toc ol{list-style:none;margin:0;padding:0;counter-reset:ar}
+.ar-toc li{counter-increment:ar;border-top:1px solid #e6e4de}
+.ar-toc a{display:flex;gap:12px;padding:11px 0;font-size:14px;line-height:1.6;color:#1a1a1a;text-decoration:none}
+.ar-toc a::before{content:counter(ar);color:#137a86;font-weight:700;min-width:1em}
+@media(hover:hover){.ar-toc a:hover{color:#137a86}}
+
+/* 順位の見出し */
+.article-body h3.ar-rank{display:flex;align-items:center;gap:12px;border:0!important;padding:0!important;font-size:18px;margin-top:44px}
+.ar-no{flex:none;width:34px;height:34px;border-radius:50%;background:#1a1a1a;color:#fff;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:700;line-height:1}
+
+/* 商品カード：写真は切らずに左、お試しのボタンを先に */
+.article-body .product-card-inline{display:grid;grid-template-columns:92px minmax(0,1fr);gap:16px;align-items:center;background:#fff;border:1px solid #e0ded8;border-radius:10px;padding:14px;margin:20px 0 28px}
+.article-body .product-card-inline img{width:92px;height:112px;object-fit:contain;border-radius:6px;background:#fff;margin:0}
+.product-card-inline .pci-brand{font-size:11px;line-height:1.5;color:#767672;letter-spacing:.02em}
+.product-card-inline .pci-name{word-break:auto-phrase;font-size:15px;line-height:1.5;font-weight:700;margin:0 0 2px}
+.product-card-inline .pci-price{font-size:12px;line-height:1.6;color:#5f5f5c;margin-bottom:10px;word-break:auto-phrase}
+.product-card-inline .pci-btns{display:flex;flex-wrap:wrap;gap:8px}
+.product-card-inline .pci-btns a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 12px;flex:1 1 auto;border-radius:6px;font-size:13px;font-weight:600;letter-spacing:0;white-space:nowrap}
+.product-card-inline .pci-btn-sample{order:-1;background:#1a1a1a!important;color:#fff!important;border:1px solid #1a1a1a}
+.product-card-inline .pci-btn-shop{background:#fff!important;color:#1a1a1a!important;border:1px solid #b9b7b0}
+
+/* 香りの構成・良い点／気になる点・評価 */
+.article-body .scent-notes{background:#f7f6f3;border-radius:8px;padding:20px;margin:28px 0}
+.scent-notes .note-row{flex-direction:row;gap:12px;margin:0;padding:10px 0;border-bottom:1px solid #e6e4de}
+.scent-notes .note-row:last-child{border-bottom:0;padding-bottom:0}
+.scent-notes .note-label{flex:0 0 7.5em;font-size:12px;line-height:1.9;color:#5f5f5c;text-transform:none}
+.scent-notes .note-value{font-size:14px;line-height:1.7}
+.article-body .pros-cons{gap:12px;margin:28px 0}
+.article-body .pros{background:#eef6f6}.article-body .cons{background:#f7f6f3}
+.article-body .rating-box{background:#f7f6f3;padding:28px 20px;margin:32px 0}
+
+/* 記事の最後 */
+.cg-circ .cg-rel-title{font-size:13px;line-height:1.6}
+.cg-circ .cg-rel-cat{font-size:11px;color:#767672}
+.cg-circ .cg-cta-sub{font-size:13px;color:#5f5f5c}
+.cg-circ .cg-cta-btns a{font-size:14px;min-height:48px;display:inline-flex;align-items:center;justify-content:center}
+.cg-circ .cg-hub-chips a{font-size:13px;padding:9px 16px}
+
+/* 丸いボタン：お試しは下のバーが担当。スマホでは本文に重なるのでLINEも出さない（記事の最後に「LINEで相談する」がある） */
+.fab-container .sample-fab{display:none!important}
+@media(max-width:767px){.fab-container{display:none!important}
+  .cg-circ .cg-cta-btns{flex-direction:column}.cg-circ .cg-cta-btns a{width:100%}}
+@media(min-width:520px){.article-body .pros-cons{flex-direction:row}}
+@media(min-width:768px){
+  .ar-head.article-header{padding-top:36px}
+  .ar-head .article-title{font-size:32px;margin-bottom:24px}
+  .ar-fig{margin:0}.ar-hero{border-radius:10px;aspect-ratio:16/9}.ar-fig figcaption{padding:8px 0 0}
+  .article-body{padding-top:32px!important}
+  .article-body h2{font-size:26px;margin-top:72px}.article-body h3{font-size:19px}
+  .article-body .product-card-inline{grid-template-columns:120px minmax(0,1fr);padding:18px}
+  .article-body .product-card-inline img{width:120px;height:136px}
+}
+.product-card-inline .pci-name,.product-card-inline .pci-price{letter-spacing:0}
+.product-card-inline .pci-btn-sample.pci-off{order:1;background:#f3f2ee!important;color:#767672!important;border-color:#e0ded8}
+.cg-circ .cg-cta-line{color:#067a35;border-color:#067a35}
+.article-body ul:not([class]),.article-body ol:not([class]):not(.ar-toc ol){padding-left:1.4em;margin:0 0 1.5em}
+.article-body ul:not([class]) li,.article-body ol:not([class]):not(.ar-toc ol) li{margin-bottom:.6em;line-height:1.85}

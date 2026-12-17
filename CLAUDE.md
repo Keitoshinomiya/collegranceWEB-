@@ -346,6 +346,7 @@ Step 2: python3 generate-articles.py
 
 ### キャッシュバスティング（重要）
 - `articles.js` はキャッシュ対策で `?v=YYYYMMDD` パラメータ付きで読み込んでいる
+- **記事を足した・直した後は `python3 scripts/build_circulation.py && python3 scripts/build_article_layout.py` を必ず実行する**（2026-12-17〜）。記事の頭（分類・題・写真）・目次・順位の見出し・商品カードの値段（products.json の今の値段）を全記事で作り直す。何度流しても同じ結果。見た目は `assets/css/article-read.css`（変えたら同スクリプトの `CSS_V` を上げる）、一覧は `assets/css/journal-list.css`。一覧の「よく読まれている記事」は journal.html の `POPULAR`（GA4の30日の閲覧数・手で入れ替え）
 - **記事追加後は全HTMLの `articles.js?v=` の日付を更新すること**
 - netlify.tomlでJSファイルは `max-age=0, must-revalidate`（毎回確認）に設定済み
 - CSS・画像は長期キャッシュ（変更なし）

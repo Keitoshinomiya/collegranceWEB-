@@ -105,6 +105,9 @@
 
   .tier{font-size:12px;color:var(--sub);margin:14px 0 6px;display:flex;justify-content:space-between}
   /* 香りカード：名前／情景の一言／主な香料／系統・追加料金。SPは1列（文字を切らない）、520px以上は2列 */
+  .fgs{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 10px}
+  .fg{min-height:40px;padding:0 14px;border:1px solid var(--line);border-radius:20px;background:var(--bg);color:var(--ink);font:inherit;font-size:13px;cursor:pointer}
+  .fg[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
   .frs{display:grid;grid-template-columns:1fr;gap:8px}
   @media (min-width:520px){.frs{grid-template-columns:repeat(2,minmax(0,1fr))}}
   .fr{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--line);border-radius:6px;padding:10px;background:var(--bg);color:var(--ink);text-align:left;cursor:pointer;font:inherit;min-width:0;position:relative}
@@ -537,11 +540,12 @@ function toggleMobileNav(){
     CFG.scents.forEach(function(s){ byNo[s.no] = s; });
     var available = CFG.scents.filter(function(s){ return !s.soldOut; });
     /* 香りボタン（追加料金の帯ごと） */
-    var TIERS = [['追加料金なし', 0, 0, '人気の香り'], ['+100〜300円', 1, 300, '1本あたり'], ['+450円〜', 301, 99999, '1本あたり']];
+    var TIERS = [['追加料金なし', 0, 0, '人気の香り'], ['+100〜300円', 1, 300, '1本あたり'], ['+400円〜', 301, 99999, '1本あたり']];
     TIERS.forEach(function(t){
       var items = CFG.scents.filter(function(s){ return s.surcharge >= t[1] && s.surcharge <= t[2]; });
       if(!items.length) return;
       var head = document.createElement('div'); head.className = 'tier';
+      items.forEach(function(s){ s._tier = head; });
       head.innerHTML = '<span>' + t[0] + '</span><span>' + t[3] + '</span>';
       var box = document.createElement('div'); box.className = 'frs';
       items.forEach(function(s){
@@ -550,7 +554,7 @@ function toggleMobileNav(){
         b.innerHTML = bottle(s.no) + '<span class="t"><b>' + esc(s.name) + '</b>'
           + (s.scene ? '<span class="sc">' + esc(s.scene) + '</span>' : '')
           + '<span class="mt">' + esc(s.family) + '・'
-          + (s.soldOut ? '<span class="so">品切れ中</span>' : '<span class="add">' + (s.surcharge ? '+' + s.surcharge + '円' : '追加なし') + '</span>')
+          + (s.soldOut ? '<span class="so">品切れ中</span>' : '<span class="add">' + (s.surcharge ? '+' + s.surcharge.toLocaleString('ja-JP') + '円' : '追加なし') + '</span>')
           + '</span></span><span class="cnt" hidden></span>';
         b.disabled = !!s.soldOut;
         b.addEventListener('click', function(){
@@ -563,6 +567,27 @@ function toggleMobileNav(){
       });
       $('tiers').append(head, box);
     });
+    /* 香りの系統で絞り込む（24香りになったため・2026-12-17）。選んだ3本は上の枠に残る */
+    var groups = ['すべて'];
+    CFG.scents.forEach(function(s){ if(s.group && groups.indexOf(s.group) < 0) groups.push(s.group); });
+    var fb = document.createElement('div'); fb.className = 'fgs'; fb.setAttribute('role', 'group'); fb.setAttribute('aria-label', '香りの系統で絞り込む');
+    groups.forEach(function(g, i){
+      var b = document.createElement('button'); b.type = 'button'; b.className = 'fg'; b.textContent = g;
+      b.setAttribute('aria-pressed', i === 0 ? 'true' : 'false');
+      b.addEventListener('click', function(){
+        fb.querySelectorAll('.fg').forEach(function(x){ x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+        var seen = [];
+        CFG.scents.forEach(function(s){
+          var on = i === 0 || s.group === g;
+          $('fr-' + s.no).style.display = on ? '' : 'none';
+          if(on) seen.push(s._tier);
+        });
+        CFG.scents.forEach(function(s){ if(s._tier) s._tier.style.display = seen.indexOf(s._tier) < 0 ? 'none' : ''; });
+        ga('gift_group_filter', { group: g });
+      });
+      fb.appendChild(b);
+    });
+    $('tiers').prepend(fb);
     /* ケース */
     CFG.cases.forEach(function(c){
       var b = document.createElement('button'); b.type = 'button'; b.className = 'cc'; b.id = 'case-' + c.id;
@@ -583,7 +608,7 @@ function toggleMobileNav(){
     caseId = firstCase ? firstCase.id : '';
     /* 価格表 */
     $('ptable').innerHTML = CFG.scents.map(function(s){
-      return '<tr><td>' + esc(s.name) + (s.soldOut ? '（品切れ中）' : '') + '</td><td>' + esc(s.family) + '</td><td class="r">' + (s.surcharge ? '+' + s.surcharge + '円' : '—') + '</td><td class="r c4">' + yen(off(CFG.basePrice + s.surcharge * 3)) + '</td></tr>';
+      return '<tr><td>' + esc(s.name) + (s.soldOut ? '（品切れ中）' : '') + '</td><td>' + esc(s.family) + '</td><td class="r">' + (s.surcharge ? '+' + s.surcharge.toLocaleString('ja-JP') + '円' : '—') + '</td><td class="r c4">' + yen(off(CFG.basePrice + s.surcharge * 3)) + '</td></tr>';
     }).join('');
     /* 贈る相手で選ぶ（押すと3本が置き換わる。売り止めの香りを含む案は押せない） */
     PRESETS.forEach(function(pr){
@@ -692,7 +717,7 @@ function toggleMobileNav(){
     picks.forEach(function(pn, i){
       var o = byNo[pn];
       var ob = document.createElement('button'); ob.type = 'button';
-      ob.innerHTML = bottle(pn) + '<span>' + esc(o.name) + '<small>' + (i + 1) + '本目' + (o.surcharge ? '・+' + o.surcharge + '円' : '') + '</small></span>';
+      ob.innerHTML = bottle(pn) + '<span>' + esc(o.name) + '<small>' + (i + 1) + '本目' + (o.surcharge ? '・+' + o.surcharge.toLocaleString('ja-JP') + '円' : '') + '</small></span>';
       ob.disabled = pn === no;
       ob.onclick = function(){ picks[i] = no; swapReturn = null; closeSwap(); render(true); };
       sh.querySelector('.opts').appendChild(ob);
@@ -712,7 +737,7 @@ function toggleMobileNav(){
         if(no){
           var s = byNo[no];
           d.className = 'slot filled';
-          d.innerHTML = '<button class="x" type="button" aria-label="' + esc(s.name) + 'を外す">×</button>' + bottle(no) + '<span class="nm' + (s.name.length > 11 ? ' long' : '') + '">' + esc(s.name) + '</span><span class="add" style="color:var(--teal);font-size:11px">' + (s.surcharge ? '+' + s.surcharge + '円' : '') + '</span>';
+          d.innerHTML = '<button class="x" type="button" aria-label="' + esc(s.name) + 'を外す">×</button>' + bottle(no) + '<span class="nm' + (s.name.length > 11 ? ' long' : '') + '">' + esc(s.name) + '</span><span class="add" style="color:var(--teal);font-size:11px">' + (s.surcharge ? '+' + s.surcharge.toLocaleString('ja-JP') + '円' : '') + '</span>';
           d.querySelector('.x').onclick = function(){ picks.splice(i, 1); render(true); };
         } else { d.className = 'slot'; d.textContent = (i + 1) + '本目を選択'; }
         slots.appendChild(d);
@@ -778,7 +803,7 @@ function toggleMobileNav(){
     var sh = document.createElement('div'); sh.className = 'swap cf';
     sh.setAttribute('role', 'dialog'); sh.setAttribute('aria-modal', 'true'); sh.setAttribute('aria-labelledby', 'cf-h');
     sh.innerHTML = '<h3 id="cf-h">この内容で贈りますか？</h3>'
-      + '<div class="cf-picks">' + picks.map(function(no){ var x = byNo[no]; return '<div>' + bottle(no) + '<span>' + esc(x.name) + (x.surcharge ? '<small>+' + x.surcharge + '円</small>' : '') + '</span></div>'; }).join('') + '</div>'
+      + '<div class="cf-picks">' + picks.map(function(no){ var x = byNo[no]; return '<div>' + bottle(no) + '<span>' + esc(x.name) + (x.surcharge ? '<small>+' + x.surcharge.toLocaleString('ja-JP') + '円</small>' : '') + '</span></div>'; }).join('') + '</div>'
       + '<dl class="cf-dl"><dt>ケースの色</dt><dd>' + (kase ? esc(kase.name) : '—') + '</dd><dt>お届け</dt><dd>' + (direct ? '相手に直接送る（お届け先は決済画面で入力）' : '自分に届ける（手渡し）') + '</dd><dt>カード</dt><dd>' + esc(cleanCardText($('msg').value).trim() || 'あなたに似合う香りが、見つかりますように。') + '</dd><dt>合計</dt><dd><b>' + yen(priceOf(picks)) + '</b>（送料込み）</dd></dl>'
       + '<button type="button" class="cta cf-ok">この内容でカートに入れる</button>'
       + '<button type="button" class="cancel cf-edit">ケースの色・お届け方法・カードを変える</button>';
@@ -820,7 +845,7 @@ function toggleMobileNav(){
   };
 
   updateBadge();
-  fetch('data/gift-set.json?v=20261216a').then(function(r){ if(!r.ok) throw new Error('HTTP ' + r.status); return r.json(); }).then(function(cfg){
+  fetch('data/gift-set.json?v=20261217a').then(function(r){ if(!r.ok) throw new Error('HTTP ' + r.status); return r.json(); }).then(function(cfg){
     CFG = cfg; build();
     /* 割引中は検索エンジン向けの値段も画面と同じにする */
     if(sale()) Array.prototype.forEach.call(document.querySelectorAll('script[type="application/ld+json"]'), function(el){

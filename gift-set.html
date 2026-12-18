@@ -845,7 +845,7 @@ function toggleMobileNav(){
   };
 
   updateBadge();
-  fetch('data/gift-set.json?v=20261217a').then(function(r){ if(!r.ok) throw new Error('HTTP ' + r.status); return r.json(); }).then(function(cfg){
+  fetch('data/gift-set.json?v=20261218a').then(function(r){ if(!r.ok) throw new Error('HTTP ' + r.status); return r.json(); }).then(function(cfg){
     CFG = cfg; build();
     /* 割引中は検索エンジン向けの値段も画面と同じにする */
     if(sale()) Array.prototype.forEach.call(document.querySelectorAll('script[type="application/ld+json"]'), function(el){

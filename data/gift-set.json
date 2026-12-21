@@ -25,7 +25,7 @@
     { "no": "021", "name": "イングリッシュペアー", "short": "ペアー", "family": "フルーティ", "scene": "もいだばかりの洋梨と庭の白い花", "notes": "ペアー・フリージア・パチュリ", "surcharge": 300, "soldOut": false, "group": "花・果実" },
     { "no": "026", "name": "001ウーマン", "short": "001ウーマン", "family": "石けん・ムスク", "scene": "洗いたてのリネンと、咲きたてのピオニー", "notes": "ムスク・リネン・ピオニー", "surcharge": 300, "soldOut": false, "group": "石けん・ムスク" },
     { "no": "035", "name": "ローズゴールド", "short": "ローズ", "family": "フローラル", "scene": "よそいきの日に、胸元へ飾る花", "notes": "カシス・青いバラ・アンブレット", "surcharge": 400, "soldOut": false, "group": "花・果実" },
-    { "no": "040", "name": "フルールドゥポー", "short": "フルール", "family": "パウダリー", "scene": "肌そのものがやわらかく香るような", "notes": "ピンクペッパー・アイリス・ムスク", "surcharge": 450, "soldOut": true, "group": "花・果実" },
+    { "no": "040", "name": "フルールドゥポー", "short": "フルール", "family": "パウダリー", "scene": "肌そのものがやわらかく香るような", "notes": "ピンクペッパー・アイリス・ムスク", "surcharge": 450, "soldOut": false, "group": "花・果実" },
     { "no": "015", "name": "オルフェオン", "short": "オルフェオン", "family": "ウッディ", "scene": "静かなバーの木のカウンター", "notes": "ジュニパーベリー・ジャスミン・パウダー", "surcharge": 500, "soldOut": false, "group": "木・スパイス" },
     { "no": "006", "name": "ブランシュ", "short": "ブランシュ", "family": "石けん・ムスク", "scene": "干したての白いシャツの清潔さ", "notes": "ホワイトローズ・ネロリ・ムスク", "surcharge": 600, "soldOut": false, "group": "石けん・ムスク" },
     { "no": "024", "name": "アナザー", "short": "アナザー", "family": "石けん・ムスク", "scene": "誰かの肌にふっと残る、名前のない香り", "notes": "アンブロキサン・ジャスミン・モス", "surcharge": 600, "soldOut": false, "group": "石けん・ムスク" },

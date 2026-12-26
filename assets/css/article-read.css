@@ -81,3 +81,22 @@ article.article-container,article:has(>.ar-head){padding-top:0!important;margin-
 .cg-circ .cg-cta-line{color:#067a35;border-color:#067a35}
 .article-body ul:not([class]),.article-body ol:not([class]):not(.ar-toc ol){padding-left:1.4em;margin:0 0 1.5em}
 .article-body ul:not([class]) li,.article-body ol:not([class]):not(.ar-toc ol) li{margin-bottom:.6em;line-height:1.85}
+
+/* 「この3本を比べる」の箱（2026-12-26） */
+.article-body .as3{background:#eef6f6;border-radius:10px;padding:20px 18px;margin:8px 0 40px}
+.article-body .as3 p{margin:0}
+.article-body .as3-t{font-size:18px;font-weight:700;line-height:1.5;color:#1a1a1a}
+.article-body .as3-s{font-size:14px;line-height:1.8;color:#3d3d3a;margin-top:6px!important}
+.article-body .as3 ul{list-style:none;margin:14px 0;padding:0}
+.article-body .as3 li{display:flex;gap:12px;align-items:center;margin:0 0 8px;padding:10px 12px;background:#fff;border-radius:8px}
+.article-body .as3 li::before{content:none}
+.article-body .as3 li img{flex:none;width:42px;height:56px;object-fit:contain;margin:0;border-radius:0}
+.as3 li span{min-width:0;display:block}
+.as3 li small{display:block;font-size:11px;line-height:1.5;color:#767672}
+.as3 li b{display:block;font-size:15px;line-height:1.5;color:#1a1a1a}
+.as3 li em{display:block;font-style:normal;font-size:13px;line-height:1.6;color:#5f5f5c}
+.as3-price{text-align:center;font-size:14px;line-height:1.6;color:#5f5f5c;margin-bottom:10px}
+.as3-price b{font-size:22px;color:#1a1a1a;margin:0 6px}
+.as3-price small{font-size:13px}
+.article-body a.as3-go{display:flex;align-items:center;justify-content:center;min-height:52px;border-radius:8px;background:#1a1a1a;color:#fff;font-size:16px;font-weight:700;text-decoration:none}
+.article-body .as3-n{text-align:center;font-size:12px;line-height:1.7;color:#5f5f5c;margin-top:8px!important}

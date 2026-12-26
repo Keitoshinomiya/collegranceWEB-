@@ -9,6 +9,7 @@ build_circulation.py の後に実行する。何度流しても同じ結果に�
   2. 最初の見出しの前に目次を入れる（見出し3つ以上の記事）
   3. 「第1位：◯◯」を順位つきの見出しにする
   4. 商品カードの値段を products.json の今の値段にそろえる。売っていないお試しの値段は消す
+  5. SET3 に書いた記事に「この3本を比べる」の箱を入れる（動きは assets/js/article-set3.js）
 見た目は assets/css/article-read.css。変えたら下の CSS_V を上げる。
 """
 from __future__ import annotations
@@ -19,13 +20,27 @@ ROOT = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
 from build_circulation import parse_articles, disp_img  # noqa: E402
 
-CSS_V = '20261217f'
+CSS_V = '20261226a'
 CAT = {'REVIEW': 'レビュー', 'RANKING': 'ランキング', 'KNOWLEDGE': '香水の基礎', 'LIFESTYLE': '暮らしと香り',
        'TREND': 'トレンド', 'HOW TO': '使い方', 'TRIVIA': '豆知識'}
 # 配信元で消えた写真（404）→ 一覧で使っている写真に替える
 DEAD = ('photo-1594035910387-fea4779426e9', 'photo-1595867665659-620d3d84a320')
 HS, HE = '<!-- CG-READ-HEAD START -->', '<!-- CG-READ-HEAD END -->'
 TS, TE = '<!-- CG-READ-TOC START -->', '<!-- CG-READ-TOC END -->'
+# 記事の中の「この3本を比べる」の箱（2026-12-26・まずマルジェラの記事だけ）。
+# 記事 → (お試し3本の商品ID, この商品IDのカードの後ろに置く)。ひとことは assets/js/new-sheet.js の PROFILE と同じ文
+SET3 = {
+    'article-maison-margiela-perfume-ranking-2026.html': ((1, 3, 2), 3),
+    'article-margiela-perfume-mens-recommended-guide.html': ((3, 1, 2), 1),
+    'article-replica-perfume-all-types-guide.html': ((1, 3, 2), 3),
+    'article-margiela-bubble-bath-review-clean-comfort.html': ((1, 3, 2), 1),
+    'article-margiela-jazz-club-review-how-scent.html': ((3, 1, 2), 1),
+}
+SET3_NOTE = {1: '洗いたてのシーツのような、やわらかい清潔感', 3: 'ラム酒とタバコの、甘くて大人っぽい香り',
+             2: '青いマンゴーと水辺の、みずみずしい爽やかさ'}
+SET3_JS_V = '20261226a'
+BS, BE = '<!-- CG-SET3 START -->', '<!-- CG-SET3 END -->'
+CARD = r'<div class="product-card-inline">.*?</div>\s*</div>\s*</div>'
 CS, CE = '<!-- CG-READ-CSS START -->', '<!-- CG-READ-CSS END -->'
 
 
@@ -48,13 +63,25 @@ def body_range(t: str) -> tuple[int, int]:
     return a, min(b, c) if c > 0 else b
 
 
+def set3_html(ids: tuple, P: dict, S: dict) -> str:
+    li = ''.join(
+        f'<li data-id="{i}" data-price="{P[str(i)]["samplePrice"]}"><img src="/{S[str(i)]["img"]}.webp" alt="" width="42" height="56" loading="lazy">'
+        f'<span><small>{html.escape(P[str(i)]["brand"])}</small><b>{html.escape(P[str(i)].get("nameJa") or P[str(i)]["name"])}</b><em>{SET3_NOTE[i]}</em></span></li>' for i in ids)
+    return (f'<aside class="as3" data-ids="{".".join(map(str, ids))}" hidden><p class="as3-t">迷ったら、この3本を並べて</p>'
+            '<p class="as3-s">香りの方向がちがう3本です。並べてつけると、自分の好みが分かりやすくなります。3本目は、比べやすいように別のブランドから選びました。</p>'
+            f'<ul>{li}</ul><div class="as3-price"></div>'
+            f'<a class="as3-go" href="/?set3={".".join(map(str, ids))}" rel="nofollow">お試し3本をカートに入れる</a>'
+            '<p class="as3-n">各1.5mL。カートで1本ずつ変えられます。</p></aside>'
+            f'<script src="/assets/js/article-set3.js?v={SET3_JS_V}" defer></script>')
+
+
 def main() -> None:
     arts = {a['link']: a for a in parse_articles()}
     prods = json.load(open(os.path.join(ROOT, 'products.json'), encoding='utf-8'))
     prods = prods if isinstance(prods, list) else prods['products']
     P = {str(p['id']): p for p in prods}
     S = json.load(open(os.path.join(ROOT, 'data/samples.json'), encoding='utf-8'))['items']
-    n = dict(記事=0, 写真を頭へ=0, 目次=0, 順位の見出し=0, 値段の直し=0, お試しの値段を消した=0)
+    n = dict(記事=0, 写真を頭へ=0, 目次=0, 順位の見出し=0, 値段の直し=0, お試しの値段を消した=0, **{'3本の箱': 0})
 
     for path in sorted(glob.glob(os.path.join(ROOT, 'article-*.html'))):
         name = os.path.basename(path)
@@ -83,7 +110,17 @@ def main() -> None:
             c = re.sub(r'class="pci-btn-sample"([^>]*>[^<]*品切れ中)', r'class="pci-btn-sample pci-off"\1', c)
             n['値段の直し'] += c != o
             return c
-        t = re.sub(r'<div class="product-card-inline">.*?</div>\s*</div>\s*</div>', card, t, flags=re.S)
+        t = re.sub(CARD, card, t, flags=re.S)
+
+        # --- 5. 「この3本を比べる」の箱 ---
+        if BS in t:
+            t = t[:t.index(BS)] + t[t.index(BE) + len(BE):].lstrip('\n')
+        if name in SET3:
+            ids, after = SET3[name]
+            hit = [m for m in re.finditer(CARD, t, re.S) if f'?product={after}"' in m.group(0)]
+            assert hit, f'{name}: 商品{after}のカードが無い'
+            t = put(t, BS, BE, set3_html(ids, P, S), hit[0].end())
+            n['3本の箱'] += 1
 
         # --- 記事の外（</article>の後ろ）に書かれた本文を中に戻す ---
         m = re.search(r'</article>\s*(<h2>.*?)\s*(?=<style>|<!-- CG-AUTO)', t, re.S)

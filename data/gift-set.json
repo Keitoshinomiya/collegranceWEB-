@@ -46,6 +46,6 @@
     { "id": "SLV", "name": "シルバー",     "hex": "#c4c6c8", "swatch": "assets/images/gift/cases/sw_silver", "photo": "assets/images/gift/cases/case_silver", "soldOut": false },
     { "id": "GLD", "name": "ゴールド",     "hex": "#c9a85a", "swatch": "assets/images/gift/cases/sw_gold", "photo": "assets/images/gift/cases/case_gold", "soldOut": false },
     { "id": "KHK", "name": "カーキ",       "hex": "#34503f", "swatch": "assets/images/gift/cases/sw_khaki", "photo": "assets/images/gift/cases/case_khaki", "soldOut": false },
-    { "id": "GRY", "name": "グレー",       "hex": "#8c8d8f", "swatch": "assets/images/gift/cases/sw_gray", "photo": "assets/images/gift/cases/case_gray", "soldOut": false }
+    { "id": "GRY", "name": "グレー",       "hex": "#8c8d8f", "swatch": "assets/images/gift/cases/sw_gray", "photo": "assets/images/gift/cases/case_gray", "soldOut": true }
   ]
 }

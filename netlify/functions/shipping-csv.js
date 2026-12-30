@@ -406,6 +406,19 @@ function buildSagawaRow({ orderNumber, recipient, products }) {
   return r;
 }
 
+/**
+ * Shift_JIS に無い文字を、見た目の近い文字に置き換える（そのままだと「?」になる）
+ * 例: 住所の「２０６５−１３」の「−」(U+2212) → 「－」。2026-12-30
+ */
+const SJIS_FIX = {
+  '\u2212': '－', '\u2011': '－', '\u2013': '－', '\u2014': '－', '\uFE63': '－', '\u2043': '－',
+  '\u301C': '～', '\u00A0': ' ', '\u00A5': '￥', '\u00A2': '￠', '\u00A3': '￡',
+  '\u00AC': '￢', '\u2016': '∥',
+};
+function sjisSafe(s) {
+  return Array.from(String(s || ''), (ch) => (SJIS_FIX[ch] !== undefined ? SJIS_FIX[ch] : ch)).join('');
+}
+
 function quoteAll(v) {
   return '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"';
 }
@@ -437,7 +450,10 @@ exports.handler = async (event) => {
     }
 
     const customerDetails = session.customer_details || {};
-    const shippingDetails = session.shipping_details || customerDetails;
+    // お届け先（送り状の宛名・住所）。Stripeの版によって置き場所が違うので両方見る。無ければ請求先
+    const shippingDetails = session.shipping_details
+      || (session.collected_information && session.collected_information.shipping_details)
+      || customerDetails;
     const addr = shippingDetails.address || customerDetails.address || {};
 
     // 注文番号（管理番号、最大50文字以内）
@@ -519,7 +535,7 @@ exports.handler = async (event) => {
     const city = truncateZenkaku(addr.city || '', 12);    // 市区郡町村: 全角12
     // Stripeのline1にマンション名まで詰め込まれている場合の救済 (smart split)
     const { line1, building } = smartSplitAddress(addr.line1, addr.line2, 16);
-    const recipientName = truncateZenkaku(customerDetails.name || '', 16); // お届け先名: 全角16
+    const recipientName = truncateZenkaku(shippingDetails.name || customerDetails.name || '', 16); // お届け先名: 全角16（お届け先の名前。カードの名前ではない 2026-12-30）
     const articleMemo = truncateZenkaku(`Order ${orderNumber}`, 22); // 記事: 全角22
 
     // 佐川は宅配便（箱）だけ。選べる3本ギフトセットだけの注文はネコポスなのでヤマトB2のまま（carrier指定より優先）
@@ -552,7 +568,7 @@ exports.handler = async (event) => {
           postal: addr.postal_code || '',
           address: `${state}${addr.city || ''}${addr.line1 || ''}`,
           building: addr.line2 || '',
-          name: customerDetails.name || shippingDetails.name || '',
+          name: shippingDetails.name || customerDetails.name || '',
         },
         products: sagawaProducts,
       });
@@ -592,7 +608,7 @@ exports.handler = async (event) => {
     const csvText = row.map(escapeCsv).join(',') + '\r\n';
 
     // Shift_JISエンコード（B2クラウド標準）
-    const csvBuffer = iconv.encode(csvText, 'Shift_JIS');
+    const csvBuffer = iconv.encode(sjisSafe(csvText), 'Shift_JIS');
 
     return {
       statusCode: 200,

@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="robots" content="noindex,nofollow">
+    <meta name="referrer" content="no-referrer">
+    <script>
+    /* 引換券は最初にURLから消す（このあと読み込む計測や、画面の共有に載せないため）。このタブの中だけで持つ */
+    (function(){
+      var h = location.hash || '', t = /^#t=([A-Za-z0-9_-]{43})$/.exec(h), e = /^#e=([a-z]{1,12})$/.exec(h);
+      window.__oh = { t: '', e: e ? e[1] : '' };
+      try { if(t) sessionStorage.setItem('clg_oh', t[1]); window.__oh.t = t ? t[1] : (sessionStorage.getItem('clg_oh') || ''); } catch(x){ window.__oh.t = t ? t[1] : ''; }
+      if(h) history.replaceState(null, '', location.pathname);
+    })();
+    </script>
+    <!-- Google Analytics (GA4) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-6DM95225F6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-6DM95225F6');
+</script>
+<script src="/assets/js/tracking.js" defer></script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ご注文履歴 | COLLEGRANCE</title>
+    <meta name="description" content="COLLEGRANCE公式サイトのご注文と、発送の状況を確認できます。">
+
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/assets/css/brand-tokens.css?v=20261120d">
+    <script src="/assets/js/brand-fonts.js" defer></script>
+<!-- CSS -->
+    <link rel="stylesheet" href="assets/css/styles.css?v=2">
+    
+    <!-- Favicon -->
+    <link rel="icon" href="assets/images/favicon.ico" type="image/x-icon">
+  <link rel="stylesheet" href="assets/css/header.css?v=20261201">
+  <style>
+    :root{--text:#1a1a1a;--sub:#666;--light:#999;--bg:#fff;--border:#e8e8e8;--header-h:64px}
+  </style>
+    <link rel="stylesheet" href="assets/css/footer.css">
+  <style>
+    .oh{max-width:640px;margin:0 auto;padding:36px 20px 80px;font-family:var(--brand-font);color:var(--brand-ink);min-height:60vh}
+    .oh *{box-sizing:border-box}
+    .oh h1{font-size:24px;font-weight:800;line-height:1.5;margin:0 0 8px}
+    .oh-lead{font-size:14px;line-height:1.8;color:var(--brand-sub);margin:0 0 24px}
+    .oh-box{background:#fff;border:1px solid var(--brand-line);border-radius:10px;padding:28px 20px;text-align:center}
+    .oh-box p{font-size:14px;line-height:1.9;margin:0 0 18px}
+    .oh-box .oh-small{font-size:12px;color:var(--brand-sub);margin:16px 0 0;text-align:left}
+    .oh-btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:50px;padding:12px 16px;border-radius:6px;border:1px solid #1a1a1a;background:#1a1a1a;color:#fff;font:700 14px/1.5 var(--brand-font);text-decoration:none;cursor:pointer}
+    .oh-btn.line{background:#06C755;border-color:#06C755}
+    .oh-btn.sub{background:#fff;color:#1a1a1a}
+    .oh-card{background:#fff;border:1px solid var(--brand-line);border-radius:10px;padding:18px;margin-bottom:16px}
+    .oh-top{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-bottom:14px;border-bottom:1px solid var(--brand-line)}
+    .oh-date{font-size:13px;color:var(--brand-sub);line-height:1.6}
+    .oh-date b{display:block;font-size:16px;color:var(--brand-ink)}
+    .oh-st{flex:none;font-size:13px;font-weight:700;border-radius:99px;padding:6px 14px;background:#f1f0ec;color:#444}
+    .oh-st.shipped{background:#e6f4ea;color:#256b35}
+    .oh-st.preparing{background:#fbf3ea;color:#80501f}
+    .oh-items{list-style:none;margin:0;padding:6px 0}
+    .oh-items li{display:flex;align-items:center;gap:14px;padding:10px 0}
+    .oh-items img,.oh-ph{flex:none;width:60px;height:60px;object-fit:contain;border-radius:6px;background:#f7f6f3}
+    .oh-items div{min-width:0;flex:1;font-size:12px;line-height:1.6;color:var(--brand-sub)}
+    .oh-items b{display:block;font-size:14px;color:var(--brand-ink);overflow-wrap:anywhere}
+    .oh-q{flex:none;font-size:13px}
+    .oh-ship{background:#f7f6f3;border-radius:8px;padding:14px;margin:6px 0 14px;font-size:13px;line-height:1.8}
+    .oh-ship .n{font-size:16px;font-weight:700;letter-spacing:.04em}
+    .oh-ship .oh-btn{margin-top:10px}
+    .oh-note{font-size:12px;line-height:1.8;color:var(--brand-sub);margin:8px 0 0}
+    .oh-foot{margin-top:28px;font-size:13px;line-height:1.9;color:var(--brand-sub)}
+    .oh-foot a{color:#1a1a1a;text-decoration:underline}
+    .oh :focus-visible{outline:3px solid #1a9fae;outline-offset:2px}
+  </style>
+</head>
+<body>
+    <!-- Header -->
+  <a class="nt-ann" id="nt-ann" href="/#nt-bundle"><span class="nt-ann-in"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12v8H4v-8M2 7h20v5H2zM12 20V7M12 7H8.5a2.5 2.5 0 110-5C11 2 12 7 12 7zM12 7h3.5a2.5 2.5 0 100-5C13 2 12 7 12 7z"/></svg><b>お試し6本以上で、香水ケースを1個プレゼント</b><em>通常＋300円・12色から選べます</em><i aria-hidden="true">&rarr;</i></span></a>
+<header class="site-header">
+    <div class="header-inner">
+      <a href="index.html" class="header-logo"><img src="assets/images/logo.png" alt="COLLEGRANCE"></a>
+      <ul class="header-nav">
+        <li>
+          <a href="/">Shop</a>
+          <div class="mega-drop">
+            <div class="mega-drop-grid cols-2">
+              <div class="mega-drop-col">
+                <h4>カテゴリ</h4>
+                <a href="/">すべての商品<span class="mega-sub">130種類以上のブランド香水</span></a>
+                <a href="/#popular">人気ランキング<span class="mega-sub">売れ筋TOP商品</span></a>
+                <a href="/#sample">小分けで試す<span class="mega-sub">1.5ml お試しサイズ</span></a>
+                <a href="/#fullbottle">フルボトル<span class="mega-sub">フルサイズ</span></a>
+              </div>
+              <div class="mega-drop-col">
+                <h4>香り系統から探す</h4>
+                <a href="/">フローラル</a>
+                <a href="/">シトラス・フレッシュ</a>
+                <a href="/">ウッディ・スパイシー</a>
+                <a href="/">スイート・グルマン</a>
+                <a href="/">オリエンタル</a>
+              </div>
+            </div>
+            <div class="mega-feat">
+              <a href="/" class="mega-feat-link">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" stroke="none" aria-hidden="true"><path d="M10.5 5.0Q12.20 11.80 19.0 13.5Q12.20 15.20 10.5 22.0Q8.80 15.20 2.0 13.5Q8.80 11.80 10.5 5.0ZM19 1.5Q19.80 4.70 23 5.5Q19.80 6.30 19 9.5Q18.20 6.30 15 5.5Q18.20 4.70 19 1.5Z"/></svg>
+                AIコンシェルジュに相談する
+              </a>
+            </div>
+          </div>
+        </li>
+        <li>
+          <a href="/about.html">About</a>
+          <div class="mega-drop">
+            <div class="mega-drop-grid">
+              <a href="brand-story.html">ブランドストーリー<span class="mega-sub">COLLEGRANCEの想い</span></a>
+              <a href="/?diagnosis=1">AI香り診断<span class="mega-sub">あなたにぴったりの一本を</span></a>
+              <a href="index.html#quality">品質へのこだわり<span class="mega-sub">化粧品製造販売業許可取得済み</span></a>
+              <a href="https://line.me/R/ti/p/@711rocrx" target="_blank" rel="noopener">LINEコンシェルジュ<span class="mega-sub">個別のご相談はこちら</span></a>
+            </div>
+          </div>
+        </li>
+        <li>
+          <a href="journal.html">Journal</a>
+          <div class="mega-drop">
+            <div class="mega-drop-grid">
+              <a href="journal.html">新着記事<span class="mega-sub">最新の香り情報</span></a>
+              <a href="journal.html#review">レビュー<span class="mega-sub">スタッフの本音レビュー</span></a>
+              <a href="journal.html#basics">香水の基礎知識<span class="mega-sub">EDT・EDPの違いなど</span></a>
+              <a href="journal.html#trend">トレンド<span class="mega-sub">今注目の香り</span></a>
+            </div>
+          </div>
+        </li>
+        <li>
+          <a href="contact.html" class="active">Support</a>
+          <div class="mega-drop">
+            <div class="mega-drop-grid">
+              <a href="contact.html">お問い合わせ<span class="mega-sub">メールフォーム</span></a>
+              <a href="tokushoho.html#shipping">配送・返品<span class="mega-sub">送料・返品ポリシー</span></a>
+              <a href="contact.html#faq">FAQ<span class="mega-sub">よくあるご質問</span></a>
+              <a href="tokushoho.html">特定商取引法に基づく表記</a>
+            </div>
+          </div>
+        </li>
+      </ul>
+      <div class="header-right">
+        <button class="hamburger" id="hamburger" onclick="toggleMobileNav()">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- MOBILE NAV -->
+  <nav class="mobile-nav" id="mobile-nav">
+    <div class="mobile-nav-section">
+      <div class="mobile-nav-title">Shop</div>
+      <ul class="mobile-nav-links">
+        <li><a href="/">すべての商品</a></li>
+        <li><a href="/#brand">ブランド別</a></li>
+        <li><a href="/#scent">香り系統別</a></li>
+        <li><a href="/#price">価格帯別</a></li>
+      </ul>
+    </div>
+    <div class="mobile-nav-section">
+      <div class="mobile-nav-title">About</div>
+      <ul class="mobile-nav-links">
+        <li><a href="brand-story.html">ブランドストーリー</a></li>
+        <li><a href="/?diagnosis=1">香り診断</a></li>
+        <li><a href="https://line.me/R/ti/p/@711rocrx" target="_blank" rel="noopener">LINEコンシェルジュ</a></li>
+      </ul>
+    </div>
+    <div class="mobile-nav-section">
+      <div class="mobile-nav-title">Journal</div>
+      <ul class="mobile-nav-links">
+        <li><a href="journal.html">新着記事</a></li>
+        <li><a href="journal.html#review">レビュー</a></li>
+        <li><a href="journal.html#basics">香水の基礎知識</a></li>
+      </ul>
+    </div>
+    <div class="mobile-nav-section">
+      <div class="mobile-nav-title">Support</div>
+      <ul class="mobile-nav-links">
+        <li><a href="contact.html">お問い合わせ</a></li>
+        <li><a href="tokushoho.html#shipping">配送・返品</a></li>
+        <li><a href="tokushoho.html">特商法</a></li>
+      </ul>
+    </div>
+  </nav>
+
+    <!-- Main Content -->
+    <main class="oh" id="oh">
+    <h1>ご注文履歴</h1>
+    <p class="oh-lead">公式サイトでのご注文と、発送の状況を確認できます。</p>
+    <div id="oh-body" aria-live="polite"><div class="oh-box"><p style="margin:0">読み込んでいます…</p></div></div>
+    <noscript>このページの表示には JavaScript が必要です。</noscript>
+    <p class="oh-foot">Amazon・TikTok Shop・Qoo10・Yahoo!ショッピング・メルカリでのご注文は、それぞれのお店の注文履歴からご確認ください。<br>わからないことは、<a href="https://lin.ee/BTytLdX">LINE</a>か<a href="/contact.html">お問い合わせ</a>からご連絡ください。</p>
+  </main>
+
+  <footer class="catalog-footer">
+    <div class="footer-inner">
+      <div class="footer-top">
+        <div class="footer-brand-col">
+          <h3>COLLEGRANCE</h3>
+          <p>香りはえらべる。もっと自由に。</p>
+        </div>
+        <div class="footer-info-col">
+          <h4>運営会社</h4>
+          <p>合同会社ヤシノミ<br>化粧品製造販売業許可取得済み</p>
+        </div>
+      </div>
+      <nav class="footer-links">
+        <a href="/tokushoho.html">特定商取引法に基づく表記</a>
+        <a href="/privacy.html">プライバシーポリシー</a>
+        <a href="/survey-terms.html">アンケート・抽選規約</a>
+        <a href="/contact.html">お問い合わせ</a>
+        <a href="https://www.amazon.co.jp/collegrance" target="_blank" rel="noopener">Amazonストア</a>
+        <a href="/index.html">トップページ</a>
+      </nav>
+      <div class="footer-copy">&copy; 2024 COLLEGRANCE. All rights reserved.</div>
+    </div>
+  </footer>
+  <script src="/assets/js/orders.js?v=20261231a"></script>
+  <script>
+function toggleMobileNav(){
+  var nav = document.getElementById('mobile-nav');
+  var btn = document.getElementById('hamburger');
+  var isOpen = nav.classList.contains('open');
+  if(isOpen){
+    nav.classList.remove('open');
+    btn.classList.remove('open');
+    document.body.style.overflow = '';
+  } else {
+    nav.classList.add('open');
+    btn.classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+}
+
+  </script>
+</body>
+</html>

@@ -636,12 +636,14 @@ function toggleMobileNav(){
     try { gtag('event', 'view_item', { currency: 'JPY', value: off(CFG.basePrice), items: [{ item_id: String(CFG.productId), item_name: CFG.name, item_brand: 'COLLEGRANCE', item_category: 'gift', price: off(CFG.basePrice), quantity: 1 }] }); } catch(e){}
   }
 
-  /* 届く日の目安：発送＝ご注文から2営業日以内（最早＝1営業日後・最遅＝2営業日後。土日を除く・祝日は見ない→「頃」）、ネコポスは発送の翌日〜翌々日着。
+  /* 届く日の目安：発送＝ご注文から2営業日以内（最早＝1営業日後・最遅＝2営業日後。土日と OFF の日を除く→「頃」）、ネコポスは発送の翌日〜翌々日着。
      JSが動かない時は初期HTMLの従来文言のまま */
   (function(){
     try {
       var W = '日月火水木金土';
-      function addBiz(d, n){ var x = new Date(d.getFullYear(), d.getMonth(), d.getDate()); while(n > 0){ x.setDate(x.getDate() + 1); if(x.getDay() !== 0 && x.getDay() !== 6) n--; } return x; }
+      var OFF = { '2026-12-31': 1, '2027-1-1': 1, '2027-1-2': 1, '2027-1-11': 1 }; /* 発送休み（年末年始＝四宮さん12/21・成人の日） */
+      function isOff(x){ return x.getDay() === 0 || x.getDay() === 6 || OFF[x.getFullYear() + '-' + (x.getMonth() + 1) + '-' + x.getDate()]; }
+      function addBiz(d, n){ var x = new Date(d.getFullYear(), d.getMonth(), d.getDate()); while(n > 0){ x.setDate(x.getDate() + 1); if(!isOff(x)) n--; } return x; }
       function addDays(d, n){ var x = new Date(d.getTime()); x.setDate(x.getDate() + n); return x; }
       function fmt(d){ return (d.getMonth() + 1) + '月' + d.getDate() + '日（' + W.charAt(d.getDay()) + '）'; }
       var now = new Date();
@@ -650,8 +652,9 @@ function toggleMobileNav(){
       $('eta').textContent = range + '頃ポストにお届け';
       $('eta-sub').hidden = false;
       $('faq-eta').textContent = '（今日のご注文なら ' + range + '頃）';
-      /* 2026-11-28 年末年始も休まず発送。12/24〜1/5 だけ一文を添える */
+      /* 12/24〜1/5 だけ一文を添える。12/24〜1/2 は発送休み（12/31〜1/2）も出す */
       var jd = new Date(Date.now() + 9 * 3600000), jm = jd.getUTCMonth() + 1, jt = jd.getUTCDate();
+      if((jm === 12 && jt >= 24) || (jm === 1 && jt <= 2)) $('eta-sub').textContent = '12/31〜1/2は発送をお休みし、1/4から順番に発送します（土日祝は休み）・ネコポスでポストへ';
       if((jm === 12 && jt >= 24) || (jm === 1 && jt <= 5)) $('eta-sub').textContent += '。年末年始は、配送に通常より日数がかかる場合があります';
     } catch(e){}
   })();
